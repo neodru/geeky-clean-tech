@@ -3,7 +3,7 @@
 ## Project
 
 - **Client:** Geeky Clean Technology (GCT's own site; San Diego mobile and remote IT support for homes, seniors, and small businesses)
-- **Site:** geekycleantechnology.com, a 17-page marketing site (9 standalone pages + 8 generated service pages; blog built in but disabled)
+- **Site:** geekycleantechnology.com, an 18-page marketing site (10 standalone pages + 8 generated service pages; blog built in but disabled)
 - **Owner/maintainer:** Geeky Clean Technology (GCT). Dru Macasieb is the final reviewer.
 - **Audience:** San Diego-area individuals, seniors and their families, and small-business owners looking for on-site or remote IT help
 - **Primary conversion:** booking request through the `/contact` form ("Schedule IT Support"); secondary is a phone call to 619-289-9205

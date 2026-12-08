@@ -1,0 +1,461 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Pricing from '~/components/widgets/Pricing.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+
+// Full-length screenshots: on hover (or keyboard focus) each one scrolls through the page.
+import poway from '~/assets/images/work/powayequestriancenter-full.jpg';
+import trail from '~/assets/images/work/sandiegotrailcompany-full.jpg';
+import ranch from '~/assets/images/work/rusticranchexperience-full.jpg';
+import beachwalk from '~/assets/images/work/beachwalkvillas-full.jpg';
+
+// Web design and managed websites. One goal: a quote request, which goes through
+// the site's contact form with this service preselected (src/data/contactServices.ts).
+
+const metadata = {
+  title: 'Web Design and Managed Websites in San Diego',
+  description:
+    'Geeky Clean Technology designs, builds and manages fast, secure websites for San Diego small businesses. Landing pages from $1,500 and Website Care at $150 a month.',
+  openGraph: { type: 'website' },
+};
+
+const phone = '619-289-9205';
+const phoneHref = 'tel:+16192899205';
+
+const quoteHref = '/contact?service=web-design';
+const cta = { variant: 'primary' as const, text: 'Request a quote', href: quoteHref };
+const ctaSecondary = { ...cta, variant: 'secondary' as const };
+
+// Sites designed, built and managed by GCT. Confirm each client is happy to be shown before launch.
+const work = [
+  {
+    image: trail,
+    address: 'sandiegotrailcompany.com',
+    name: 'San Diego Trail Company',
+    kind: 'Guided trail rides and ranch stays, Poway',
+  },
+  {
+    image: ranch,
+    address: 'rusticranchexperience.com',
+    name: 'Rustic Ranch Experience',
+    kind: 'Ranch wedding and event venue, Poway',
+  },
+  {
+    image: poway,
+    address: 'powayequestriancenter.com',
+    name: 'Poway Equestrian Center',
+    kind: 'Boarding and training facility, Poway',
+  },
+  {
+    image: beachwalk,
+    address: 'beachwalkvillas.net',
+    name: 'Beachwalk Villas',
+    kind: 'Oceanfront vacation villas, Carlsbad',
+  },
+];
+
+const faqs = [
+  {
+    title: 'What does it cost each month after the site is built?',
+    description:
+      'Website Care is $150 per website, per month. It covers hosting, backups, security, monthly maintenance, a one-page monthly report and 30 minutes of tech and digital support. Pay annually and save 10%.',
+  },
+  {
+    title: 'Can I update the website myself?',
+    description:
+      'Changes go through us. You send the new text or photo to our support address and we make the change, usually within one business day. Small updates come out of your included support time. Work beyond it is $155 an hour, and we ask before we start.',
+  },
+  {
+    title: 'Do I own my website?',
+    description:
+      'The site runs in our hosting account while you are on Website Care. If you leave, we deliver your website code and DNS records within 14 days.',
+  },
+  {
+    title: 'I already have a WordPress site. Do I have to start over?',
+    description:
+      'No. We can move a site of up to 5 pages to our platform and keep the same design for $1,500. If you want a new look at the same time, we quote a redesign.',
+  },
+  {
+    title: 'How long does it take?',
+    description:
+      'A landing page is delivered within 10 business days of receiving your content. For larger websites, your quote includes a timeline.',
+  },
+  {
+    title: 'Is email included?',
+    description:
+      'Email hosting is not included. We set up your domain for Google Workspace or Microsoft 365 once at no charge, and you pay the email provider directly.',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <div class="wd-scroll-progress" aria-hidden="true"></div>
+
+  <Hero
+    id="web-design-hero"
+    tagline="Web design and managed websites · San Diego"
+    title="A fast, secure website, built and looked after for you"
+    subtitle="Geeky Clean Technology designs, builds and manages websites for San Diego small businesses. One team, one fixed price to build, and one flat monthly fee to keep it running."
+    actions={[cta, { text: `Call ${phone}`, href: phoneHref }]}
+    image={{
+      src: '~/assets/images/work/sandiegotrailcompany.jpg',
+      alt: 'The San Diego Trail Company website, built and managed by Geeky Clean Technology',
+      width: 1024,
+      height: 640,
+    }}
+  />
+
+  <Stats
+    stats={[
+      { title: 'Service-Disabled Veteran-Owned Small Business', amount: 'SDVOSB' },
+      { title: 'Certified Ethical Hacker on every build', amount: 'CEH' },
+      { title: 'Client websites built and managed', amount: `${work.length}+` },
+      { title: 'Serving San Diego County', amount: 'Local' },
+    ]}
+  />
+
+  <Features
+    id="benefits"
+    tagline="What you get"
+    title="A website that works without becoming your second job"
+    subtitle="Most small business sites are slow, need constant plugin updates, and have nobody watching them. Ours are built differently."
+    columns={3}
+    items={[
+      {
+        title: 'Pages that load fast',
+        description:
+          'Every page is built ahead of time and served from a worldwide network, so visitors are not left waiting.',
+        icon: 'tabler:bolt',
+      },
+      {
+        title: 'Far less to attack',
+        description:
+          'There is no admin login, database or plugin on your site, so the most common ways websites get hacked do not apply.',
+        icon: 'tabler:shield-lock',
+      },
+      {
+        title: 'Mistakes undone in minutes',
+        description:
+          'Every change to your site is saved as its own restore point, with a monthly copy kept in a second location.',
+        icon: 'tabler:history',
+      },
+      {
+        title: 'Proof every month',
+        description: 'A one-page report shows uptime, speed, backups, updates and how many people visited.',
+        icon: 'tabler:report-analytics',
+      },
+      {
+        title: 'One number to call',
+        description: 'The same team handles your website, domain, email records and Google or Microsoft accounts.',
+        icon: 'tabler:phone-call',
+      },
+    ]}
+  />
+
+  <Steps
+    id="how-it-works"
+    title="How it works"
+    items={[
+      {
+        title: 'Tell us about your business',
+        description:
+          'A 30-minute call to settle what the site is for, who it is for, and what you want visitors to do. You get a fixed price in writing.',
+        icon: 'tabler:number-1',
+      },
+      {
+        title: 'We design and build it',
+        description:
+          'You send your logo, text and photos. We design in your brand, build for phones first, and include two rounds of revisions.',
+        icon: 'tabler:number-2',
+      },
+      {
+        title: 'We launch it and look after it',
+        description:
+          'We connect your domain, test everything, and keep the site hosted, backed up, secured and updated under Website Care.',
+        icon: 'tabler:number-3',
+      },
+    ]}
+  />
+
+  <Pricing
+    id="offer"
+    tagline="Pricing"
+    title="Fixed prices to build, one flat fee to manage"
+    subtitle="Every build includes custom design, a contact form, analytics, search basics, privacy and terms pages, launch and two rounds of revisions."
+    prices={[
+      {
+        title: 'Landing page',
+        subtitle: 'One page built around one offer',
+        price: '1,500',
+        period: 'one time',
+        items: [
+          { description: 'Up to 8 sections' },
+          { description: 'One form or call button' },
+          { description: 'Conversion tracking' },
+          { description: 'Ready in 10 business days' },
+        ],
+        callToAction: ctaSecondary,
+      },
+      {
+        title: 'Small business website',
+        subtitle: 'Up to 5 pages',
+        price: '3,500',
+        period: 'one time',
+        items: [
+          { description: 'Home, Services, About, Proof and Contact' },
+          { description: 'Custom design in your brand' },
+          { description: 'Search Console submission' },
+          { description: 'Defects fixed for 30 days after launch' },
+        ],
+        callToAction: cta,
+        hasRibbon: true,
+        ribbonTitle: 'Most common',
+      },
+      {
+        title: 'Business website',
+        subtitle: 'Up to 10 pages',
+        price: '6,500',
+        period: 'one time',
+        items: [
+          { description: 'Individual service pages and an FAQ' },
+          { description: 'Up to three page layouts' },
+          { description: 'Blog or gallery set up' },
+          { description: 'Defects fixed for 30 days after launch' },
+        ],
+        callToAction: ctaSecondary,
+      },
+    ]}
+  />
+
+  <Features
+    id="website-care"
+    tagline="Website Care"
+    title="$150 per website, per month"
+    subtitle="Hosting and care for every site we build. Additional support is $155 an hour in 15-minute increments, approved before work begins."
+    columns={4}
+    items={[
+      { title: 'Managed hosting', description: 'Domain, DNS and security certificate handled.', icon: 'tabler:world' },
+      {
+        title: 'Backups and security',
+        description: 'A restore point at every change and known weaknesses patched.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'Monthly maintenance',
+        description: 'Updates, link and form tests, privacy-policy and accessibility checks.',
+        icon: 'tabler:tool',
+      },
+      {
+        title: '30 minutes of support',
+        description: 'Per website each month, pooled across your sites.',
+        icon: 'tabler:headset',
+      },
+    ]}
+  />
+
+  <WidgetWrapper id="work" containerClass="max-w-6xl mx-auto">
+    <Headline
+      tagline="Our work"
+      title="Websites we designed, built and manage"
+      subtitle="All four run on the same fast, pre-built platform your site would."
+    />
+    <div class="grid gap-10 md:grid-cols-2">
+      {
+        work.map(({ image, name, kind, address }) => (
+          <figure class="wd-work-card m-0" tabindex="0" aria-label={`${name}: ${kind}. Screenshot of the website.`}>
+            <div class="wd-work-frame">
+              <div class="wd-work-bar" aria-hidden="true">
+                <span class="wd-work-dot" />
+                <span class="wd-work-dot" />
+                <span class="wd-work-dot" />
+                <span class="wd-work-address">{address}</span>
+              </div>
+              <div class="wd-work-shot">
+                <Image
+                  src={image}
+                  alt={`Screenshot of the ${name} website`}
+                  widths={[600, 1200]}
+                  sizes="(min-width: 768px) 560px, 100vw"
+                  class="wd-work-img"
+                />
+                <span class="wd-work-hint" aria-hidden="true">
+                  Hover to scroll
+                </span>
+              </div>
+            </div>
+            <figcaption class="mt-4">
+              <span class="block font-heading font-bold text-lg text-white">{name}</span>
+              <span class="block text-muted text-sm">{kind}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
+
+  <FAQs id="faq" title="Questions and answers" items={faqs} columns={1} />
+
+  <CallToAction
+    id="quote"
+    title="Request a quote"
+    subtitle="Tell us what you need. We reply within one business day with a time for a 30-minute call."
+    actions={[cta, { text: `Call ${phone}`, href: phoneHref }]}
+  />
+</Layout>
+
+<style is:global>
+  /* Scroll progress line at the top of the page. CSS only: browsers without
+     scroll-driven animations simply do not show it. */
+  .wd-scroll-progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .wd-scroll-progress {
+        display: block;
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 3px;
+        z-index: 60;
+        background: var(--aw-color-primary);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        pointer-events: none;
+        animation: wd-scroll-progress linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+  @keyframes wd-scroll-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Hero screenshot: soft glow, lifts on hover */
+  #web-design-hero img {
+    border: 1px solid color-mix(in srgb, var(--aw-color-primary) 25%, transparent);
+    box-shadow: 0 40px 90px -40px color-mix(in srgb, var(--aw-color-primary) 45%, transparent);
+    transition:
+      transform 0.5s ease,
+      box-shadow 0.5s ease;
+  }
+  #web-design-hero img:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 50px 110px -40px color-mix(in srgb, var(--aw-color-primary) 65%, transparent);
+  }
+
+  /* Work cards: a browser frame that lifts, glows and scrolls through the page on hover or focus */
+  .wd-work-card {
+    outline: none;
+  }
+  .wd-work-frame {
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--aw-color-text-muted) 25%, transparent);
+    background: var(--aw-color-bg-page-dark);
+    box-shadow: 0 20px 40px -24px color-mix(in srgb, var(--aw-color-bg-page) 80%, transparent);
+    transition:
+      transform 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .wd-work-card:hover .wd-work-frame,
+  .wd-work-card:focus-visible .wd-work-frame {
+    transform: translateY(-8px);
+    border-color: var(--aw-color-primary);
+    box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--aw-color-primary) 55%, transparent);
+  }
+  .wd-work-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--aw-color-text-muted) 20%, transparent);
+  }
+  .wd-work-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--aw-color-text-muted) 45%, transparent);
+  }
+  .wd-work-address {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--aw-color-text-muted);
+    letter-spacing: 0.02em;
+  }
+  .wd-work-shot {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .wd-work-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none;
+    transition:
+      top 1.2s ease,
+      transform 1.2s ease;
+  }
+  .wd-work-card:hover .wd-work-img,
+  .wd-work-card:focus-visible .wd-work-img {
+    top: 100%;
+    transform: translateY(-100%);
+    transition-duration: 8s;
+    transition-timing-function: ease-in-out;
+  }
+  .wd-work-hint {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--aw-color-bg-page);
+    background: var(--aw-color-primary);
+    transition: opacity 0.3s ease;
+  }
+  .wd-work-card:hover .wd-work-hint,
+  .wd-work-card:focus-visible .wd-work-hint {
+    opacity: 0;
+  }
+  @media (hover: none) {
+    .wd-work-hint {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wd-work-frame,
+    .wd-work-img,
+    #web-design-hero img {
+      transition: none;
+    }
+    .wd-work-card:hover .wd-work-img,
+    .wd-work-card:focus-visible .wd-work-img {
+      top: 0;
+      transform: none;
+    }
+    .wd-work-card:hover .wd-work-frame,
+    .wd-work-card:focus-visible .wd-work-frame,
+    #web-design-hero img:hover {
+      transform: none;
+    }
+    .wd-work-hint {
+      display: none;
+    }
+  }
+</style>

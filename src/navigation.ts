@@ -15,6 +15,7 @@ export const headerData = {
         { text: 'Network Support', href: getPermalink('network-support') },
         { text: 'Computer Repair', href: getPermalink('computer-repair') },
         { text: 'Remote Support', href: getPermalink('remote-support') },
+        { text: 'Web Design', href: getPermalink('web-design') },
       ],
     },
     { text: 'Pricing', href: getPermalink('pricing') },
@@ -47,6 +48,7 @@ export const footerData = {
         { text: 'Network Support', href: getPermalink('network-support') },
         { text: 'Computer Repair', href: getPermalink('computer-repair') },
         { text: 'Remote Support', href: getPermalink('remote-support') },
+        { text: 'Web Design', href: getPermalink('web-design') },
       ],
     },
     {
