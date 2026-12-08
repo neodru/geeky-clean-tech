@@ -28,6 +28,8 @@ const SERVICES: ContactServiceOption[] = [
   { value: 'Network Support', slug: 'network-support' },
   { value: 'Computer Repair', slug: 'computer-repair' },
   { value: 'Remote Support', slug: 'remote-support' },
+  // Linked from src/pages/web-design.astro.
+  { value: 'Web Design & Management', slug: 'web-design' },
   // Tiers linked from src/pages/monthly-technology-concierge.astro.
   { value: 'Monthly Technology Concierge', slug: 'monthly-concierge', plans: ['essential', 'executive', 'premier'] },
 ];
