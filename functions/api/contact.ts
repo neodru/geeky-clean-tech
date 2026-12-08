@@ -1,11 +1,12 @@
 /**
- * POST /api/contact — Cloudflare Pages Function.
+ * POST /api/contact — called by the Worker in worker/index.ts (and still
+ * deployable as a Cloudflare Pages Function while Pages is kept as a fallback).
  *
  * Validates the contact form and creates a row in the Notion "Website Leads"
  * database. Answers JSON to the page's fetch() and redirects plain (no-JS)
  * form posts back to /contact with a #sent or #send-error fragment.
  *
- * Environment (Cloudflare Pages → Settings → Variables and secrets):
+ * Environment (Cloudflare → the Worker → Settings → Variables and secrets):
  * - NOTION_TOKEN          (secret)   Notion internal integration token.
  * - NOTION_DATABASE_ID    (variable) Website Leads database ID.
  * - TURNSTILE_SECRET_KEY  (secret, optional) Enables the Turnstile check.

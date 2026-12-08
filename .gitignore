@@ -27,3 +27,6 @@ pnpm-lock.yaml
 # browser test artifacts
 playwright-report/
 test-results/
+
+# Wrangler local state
+.wrangler/

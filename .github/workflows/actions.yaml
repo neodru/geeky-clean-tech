@@ -54,6 +54,9 @@ jobs:
       - name: Build application
         run: npm run build
 
+      - name: Bundle the Worker (no deploy)
+        run: npm run check:worker
+
   booking:
     name: Booking flow
     needs: check

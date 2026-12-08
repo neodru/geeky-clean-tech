@@ -10,7 +10,10 @@ const productionDatabase = 'e61123ba4ee848b9ad0983d34405bff1';
 
 export function onRequestGet({ request, env }: { request: Request; env: Env }) {
   const id = env.E2E_NOTION_TEST_DATABASE_ID;
-  const preview = /^[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev$/.test(new URL(request.url).hostname);
+  // Pages previews are <deployment>.<project>.pages.dev. Workers previews are
+  // <preview>-<worker>.<account>.workers.dev; the production workers.dev URL has
+  // the same shape, so it is switched off in wrangler.jsonc (workers_dev: false).
+  const preview = /^[a-z0-9-]+\.[a-z0-9-]+\.(pages|workers)\.dev$/.test(new URL(request.url).hostname);
   // Official always-pass Turnstile secret is permitted only on the test preview.
   const testBotCheck = !env.TURNSTILE_SECRET_KEY || env.TURNSTILE_SECRET_KEY === '1x0000000000000000000000000000000AA';
   if (

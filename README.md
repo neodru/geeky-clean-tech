@@ -2,7 +2,7 @@
 
 Marketing site for [Geeky Clean Technology](https://geekycleantechnology.com), a San Diego IT support and technology services company (home, senior, small-business, cybersecurity, and monthly technology concierge support).
 
-Built with [Astro 7](https://astro.build/) and [Tailwind CSS v4](https://tailwindcss.com/), starting from the open-source [AstroWind](https://github.com/arthelokyo/astrowind) template (MIT). Deployed on Cloudflare Pages.
+Built with [Astro 7](https://astro.build/) and [Tailwind CSS v4](https://tailwindcss.com/), starting from the open-source [AstroWind](https://github.com/arthelokyo/astrowind) template (MIT). Deployed on Cloudflare Workers (static assets plus a small Worker for the contact form).
 
 ## Getting started
 
@@ -13,13 +13,15 @@ npm ci
 npm run dev        # http://localhost:4321
 ```
 
-| Command           | What it does                                   |
-| ----------------- | ---------------------------------------------- |
-| `npm run dev`     | Local dev server                               |
-| `npm run build`   | Production build to `dist/`                    |
-| `npm run preview` | Serve the production build locally             |
-| `npm run check`   | `astro check` + ESLint + Prettier (runs in CI) |
-| `npm run fix`     | Auto-fix ESLint and Prettier issues            |
+| Command                  | What it does                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| `npm run dev`            | Local dev server                                                                     |
+| `npm run build`          | Production build to `dist/`                                                          |
+| `npm run preview`        | Serve the production build locally                                                   |
+| `npm run preview:worker` | Build, then run the site and `/api/*` in the Workers runtime (http://localhost:8787) |
+| `npm run check:worker`   | Bundle the Worker without deploying (run `npm run build` first; runs in CI)          |
+| `npm run check`          | `astro check` + ESLint + Prettier (runs in CI)                                       |
+| `npm run fix`            | Auto-fix ESLint and Prettier issues                                                  |
 
 ## Where things live
 
@@ -35,10 +37,12 @@ npm run dev        # http://localhost:4321
 | `src/pages/*.astro`                    | Standalone pages: home, about, contact, services, service area, monthly concierge |
 | `src/pages/privacy.md`, `terms.md`     | Legal pages                                                                       |
 | `src/data/post/`                       | Blog posts (Markdown/MDX). The blog is disabled until the first post is added     |
-| `functions/api/contact.ts`             | Contact form handler (Cloudflare Pages Function → Notion)                         |
+| `functions/api/contact.ts`             | Contact form handler (→ Notion)                                                   |
+| `worker/index.ts`                      | Worker entry: routes `/api/*` to the handlers in `functions/api/`                 |
+| `wrangler.jsonc`                       | Cloudflare Workers configuration (static assets, routing, previews)               |
 | `src/components/`, `src/layouts/`      | UI building blocks (from AstroWind, restyled)                                     |
 | `src/assets/`                          | Images, favicons, global styles                                                   |
-| `public/_redirects`, `public/_headers` | Cloudflare Pages redirects and cache headers                                      |
+| `public/_redirects`, `public/_headers` | Cloudflare redirects, security headers, and cache headers                         |
 | `.agents/skills/`                      | How-to notes for AI coding agents (add a page, component, post; styling)          |
 
 ### Adding a service page
@@ -63,11 +67,11 @@ The sync validates every row (known Area, hours in 15-minute steps, prices fille
 
 ## Contact form
 
-`/contact` posts to the Cloudflare Pages Function `functions/api/contact.ts`, which validates the submission and creates a row in the Notion [Website Leads](https://www.notion.so/e61123ba4ee848b9ad0983d34405bff1) database (Dashboard → Sales CRM). Honeypot and optional Cloudflare Turnstile block bots; the function rejects posts from other origins.
+`/contact` posts to `/api/contact`, which the Worker (`worker/index.ts`) routes to `functions/api/contact.ts`. The handler validates the submission and creates a row in the Notion [Website Leads](https://www.notion.so/e61123ba4ee848b9ad0983d34405bff1) database (Dashboard → Sales CRM). Honeypot and optional Cloudflare Turnstile block bots; the function rejects posts from other origins.
 
 ## Configuration
 
-Site and contact form: set in Cloudflare Pages → Settings → Variables and secrets, for Production and Preview.
+Site and contact form: set in Cloudflare → Workers & Pages → the Worker → Settings. Runtime values go under Variables and secrets; build values go under Build → Variables and secrets. Previews do not inherit production runtime values, so set theirs separately (see [Worker Previews configuration](https://developers.cloudflare.com/workers/previews/configuration/)).
 
 | Variable                       | Kind               | Purpose                                                                                            |
 | ------------------------------ | ------------------ | -------------------------------------------------------------------------------------------------- |
@@ -79,7 +83,7 @@ Site and contact form: set in Cloudflare Pages → Settings → Variables and se
 
 `PUBLIC_*` variables are baked in at **build** time, so redeploy after changing them. See `.env.example`.
 
-Cloudflare Pages production builds (`CF_PAGES_BRANCH=main`) reject official
+Cloudflare production builds (`WORKERS_CI_BRANCH=main`, or `CF_PAGES_BRANCH=main` on Pages) reject official
 Turnstile test site keys. Configure a real widget site key and its matching runtime
 secret in Production; test keys belong only in the dedicated test Preview.
 This guard does not require Turnstile when both keys are intentionally unset.
@@ -102,7 +106,21 @@ can open an update PR, then manually run **Sync catalog from Notion**.
 
 ## Deployment
 
-Cloudflare Pages builds `main` with `npm run build` and publishes `dist/`. Every pull request gets a preview URL. GitHub Actions (`.github/workflows/actions.yaml`) runs `npm run check` and a build on each PR.
+Cloudflare Workers Builds builds `main` with `npm run build` and deploys with `npx wrangler deploy`; other branches get a preview with `npx wrangler preview`. `wrangler.jsonc` serves `dist/` as static assets and runs `worker/index.ts` for `/api/*` only. GitHub Actions (`.github/workflows/actions.yaml`) runs `npm run check`, a build, a Worker bundle check, and the booking tests on each PR.
+
+The production `workers.dev` URL is off (`workers_dev: false`), so production is reachable only on the custom domain and every `*.workers.dev` hostname is a preview.
+
+### Moving from Cloudflare Pages (one-time)
+
+The site previously ran on Cloudflare Pages. `functions/` is unchanged, so the Pages project keeps working from the same repository until it is switched off.
+
+1. In Cloudflare, create a Worker named `geeky-clean-tech` from this repository (Workers Builds). Build command `npm run build`, deploy command `npx wrangler deploy`, preview command `npx wrangler preview`.
+2. Copy the build variable `PUBLIC_TURNSTILE_SITE_KEY` and the runtime values `NOTION_TOKEN`, `NOTION_DATABASE_ID`, and `TURNSTILE_SECRET_KEY` from the Pages project to the Worker.
+3. Open a preview URL and submit a test lead; confirm the row appears in Notion.
+4. Move the custom domain from the Pages project to the Worker, then repeat the test on the live domain.
+5. Turn off automatic deployments on the Pages project. Delete it once the Worker has run cleanly for a week.
+
+Known differences from Pages: `/about` → `/about/` style redirects answer `307` instead of `308`, and the `*.pages.dev` hostname does not carry over.
 
 ## License
 
@@ -119,7 +137,7 @@ GitHub Actions also runs this suite on PRs and pushes to `main`, retaining failu
 evidence for seven days. It covers plain-language search, keyboard selection, exact service/package
 prefill, submitted fields, success feedback, invalid inputs, recoverable server
 and network errors, retries, and stale-plan clearing. Browser submissions use
-mocked API responses; separate checks run the actual Pages Function with mocked
+mocked API responses; separate checks run the actual contact handler and Worker router with mocked
 Notion calls. Neither establishes real Notion persistence. Mobile emulation does
 not establish Safari or physical-device compatibility.
 
@@ -140,7 +158,7 @@ Name (title), Lead Status, Service, Audience, Source (select), Email (email), Ph
 (phone), and Message (rich text). Connect the preview's Notion integration and a
 read integration used by the tests. Keep the production database out of this flow.
 
-On a Cloudflare Pages **preview** deployment containing these changes, configure:
+On a Cloudflare **preview** deployment containing these changes, configure (in the Worker's Preview settings):
 
 - `NOTION_TOKEN`: secret with write access to the test database.
 - `NOTION_DATABASE_ID`: the test database ID.
@@ -156,11 +174,11 @@ On a Cloudflare Pages **preview** deployment containing these changes, configure
 Set these environment variables in the shell that runs the tests (do not commit
 secrets):
 
-| Variable                      | Purpose                                                                     |
-| ----------------------------- | --------------------------------------------------------------------------- |
-| `E2E_PREVIEW_URL`             | HTTPS preview origin, such as `https://<deployment>.<project>.pages.dev`    |
-| `E2E_NOTION_TEST_DATABASE_ID` | Dedicated test database ID; production Website Leads is explicitly rejected |
-| `E2E_NOTION_TOKEN`            | Secret with read access to that database                                    |
+| Variable                      | Purpose                                                                                  |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| `E2E_PREVIEW_URL`             | HTTPS preview origin, such as `https://<preview>-geeky-clean-tech.<account>.workers.dev` |
+| `E2E_NOTION_TEST_DATABASE_ID` | Dedicated test database ID; production Website Leads is explicitly rejected              |
+| `E2E_NOTION_TOKEN`            | Secret with read access to that database                                                 |
 
 Run `npm run test:booking:integration`. Missing configuration skips these tests.
 The preflight must confirm that the preview's actual write target matches the

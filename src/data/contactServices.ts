@@ -1,7 +1,7 @@
 // "Service needed" choices on the contact form. Shared by src/pages/contact.astro
 // (the dropdown) and functions/api/contact.ts (the server-side allowlist), so a
 // choice the form offers is always one the server accepts. Keep this file free
-// of "~/" aliases and Astro imports: the Pages Function bundles it directly.
+// of "~/" aliases and Astro imports: the contact handler bundles it directly.
 import catalog from './catalog.json';
 
 export interface ContactServiceOption {

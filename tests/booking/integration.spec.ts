@@ -13,7 +13,7 @@ test.beforeEach(async ({ page, request }) => {
   );
   const url = new URL(preview!);
   expect(url.protocol).toBe('https:');
-  expect(url.hostname).toMatch(/^[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev$/);
+  expect(url.hostname).toMatch(/^[a-z0-9-]+\.[a-z0-9-]+\.(pages|workers)\.dev$/);
   expect(normalize(database!)).not.toBe('e61123ba4ee848b9ad0983d34405bff1');
   const target = await request.get(`${url.origin}/api/booking-test-target`);
   expect(target.status(), 'Preview must attest that its write target is the dedicated test database').toBe(200);
