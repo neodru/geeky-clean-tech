@@ -19,12 +19,15 @@ const learnMore = (href: string) => ({
 });
 
 const serviceCards = [
-  ...services.map((service) => ({
-    title: service.title,
-    description: service.subheadline,
-    icon: service.features[0]?.icon ?? 'tabler:settings',
-    callToAction: learnMore(`/${service.slug}`),
-  })),
+  // Service Area is a location page, not a service; it stays in the header and footer menus.
+  ...services
+    .filter((service) => service.slug !== 'service-area')
+    .map((service) => ({
+      title: service.title,
+      description: service.subheadline,
+      icon: service.features[0]?.icon ?? 'tabler:settings',
+      callToAction: learnMore(`/${service.slug}`),
+    })),
   // Web design has its own page file (src/pages/web-design.astro), so it is not in services.ts.
   {
     title: 'Web Design & Management',
