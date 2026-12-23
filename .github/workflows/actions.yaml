@@ -90,3 +90,37 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  home:
+    name: Homepage
+    needs: check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Verify the homepage (375, 768 and 1280px) and its ticket
+        run: npm run test:home
+
+      - name: Save failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: home-failure-evidence
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

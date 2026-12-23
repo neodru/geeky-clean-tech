@@ -26,5 +26,14 @@ export default defineConfig({
     timeout: 120_000,
     env: { PUBLIC_CONTACT_FORM_ENDPOINT: '/api/contact', PUBLIC_TURNSTILE_SITE_KEY: '1x00000000000000000000AA' },
   },
-  projects: [375, 768, 1280].map((width) => ({ name: `${width}px`, use: { viewport: { width, height: 850 } } })),
+  projects: [
+    // The browser specs run at three widths.
+    ...[375, 768, 1280].map((width) => ({
+      name: `${width}px`,
+      testIgnore: /handler\.spec/,
+      use: { viewport: { width, height: 850 } },
+    })),
+    // The handler spec has no page, so it runs once.
+    { name: 'handler', testMatch: /handler\.spec/ },
+  ],
 });
