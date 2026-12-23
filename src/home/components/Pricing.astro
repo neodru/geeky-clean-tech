@@ -1,0 +1,91 @@
+---
+import { defaultHours, estimateText, packages, partsNote, rates, type RateKey } from '../data/rates';
+import { breakdown, formatHours, minimumHours, total, usd } from '../lib/pricing';
+
+const keys = Object.keys(rates) as RateKey[];
+const price = breakdown('home', defaultHours);
+const shown = usd(total('home', defaultHours));
+const amounts = (key: RateKey) => {
+  const { firstHour, hourly } = rates[key];
+  return firstHour ? `First hour ${usd(firstHour)}, then ${usd(hourly)}/hr` : `${usd(hourly)}/hr`;
+};
+---
+
+<section class="band bg-lamp text-lamp-ink" id="pricing">
+  <div class="wrap">
+    <h2>Know the price before we knock</h2>
+    <p class="lead text-lamp-mute!">
+      <span class="needs-js">Pick the kind of visit and drag the clock.</span> Time is billed in 15-minute steps. Business
+      and after-hours visits bill the first hour in full.
+    </p>
+    <div class="mt-[34px] grid grid-cols-2 items-center max-stack:grid-cols-1" style="gap: clamp(28px, 5vw, 72px)">
+      <div>
+        <div class="seg needs-js" id="rs" role="group" aria-label="Type of visit">
+          {
+            keys.map((key) => (
+              <button type="button" data-r={key} aria-pressed={key === 'home' ? 'true' : 'false'} disabled>
+                {rates[key].label}
+              </button>
+            ))
+          }
+        </div>
+        <div class="needs-js mt-6 flex justify-between font-semibold">
+          <label for="hr">Time on the job</label><span id="hv">{formatHours(defaultHours)}</span>
+        </div>
+        <input
+          type="range"
+          class="needs-js"
+          id="hr"
+          min={minimumHours('home')}
+          max="8"
+          step="0.25"
+          value={defaultHours}
+          aria-valuetext={formatHours(defaultHours)}
+          autocomplete="off"
+          disabled
+        />
+        <p id="rn" class="needs-js">{rates.home.note} {partsNote}</p>
+        <ul class="no-js mt-6 grid gap-3">
+          {
+            keys.map((key) => (
+              <li>
+                <strong>
+                  {rates[key].label}: {amounts(key)}.
+                </strong>{' '}
+                {rates[key].note} {partsNote}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="@container" aria-live="polite">
+        <div class="num leading-[0.95]" id="pt2" style={`--chars:${shown.length}`}>{shown}</div>
+        <div class="sp mt-5 mb-3 flex h-[52px] gap-1" aria-hidden="true">
+          <i id="s1" style={`flex-grow:${price.firstShare};display:none`}></i>
+          <i id="s2" style={`flex-grow:${price.restShare}`}></i>
+        </div>
+        <div class="flex flex-wrap justify-between gap-4">
+          <span id="b1">{price.first}</span><span id="b2">{price.detail}</span>
+        </div>
+        <button type="button" class="btn btn-dark add needs-js mt-5" id="pa" aria-pressed="false" disabled
+          >{estimateText.add}</button
+        >
+      </div>
+    </div>
+    <div class="mt-[52px] grid grid-cols-5 border-t-[3px] border-lamp-ink max-stack:grid-cols-2">
+      {
+        packages.map((pack) => (
+          <div class="pt-[18px] pr-3.5">
+            <span class="num block" style="font-size: clamp(24px, 2.5vw, 34px)">
+              {pack.price}
+            </span>
+            {pack.label}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/pricing';
+</script>

@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* src/home has its own stylesheet (src/home/home.css). Keep its classes out of this one. */
+@source not "../../home";
+
 @plugin "@tailwindcss/typography";
 
 @variant dark (&:where(.dark, .dark *));

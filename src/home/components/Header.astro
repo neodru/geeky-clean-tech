@@ -1,0 +1,41 @@
+---
+import { nav } from '../data/site';
+---
+
+<header class="sticky top-0 z-[9] border-b border-line bg-bar">
+  <div
+    class="flex min-h-[66px] flex-wrap items-center gap-[18px] max-phone:gap-1.5 max-phone:px-3!"
+    style="padding-inline: max(5vw, 16px)"
+  >
+    <a class="logo mr-auto max-phone:gap-[7px] max-phone:text-base" href="#top">
+      <svg viewBox="0 0 24 32" aria-hidden="true" class="w-[22px] flex-none max-phone:w-[18px]"
+        ><path d="M15 0 1 18h9L7 32 23 12h-10z" class="fill-cyan"></path></svg
+      >
+      <span class="max-[375px]:w-min">Geeky Clean<span class="max-[600px]:hidden"> Technology</span></span>
+    </a>
+    <nav id="nav">
+      {
+        nav.map((n) => (
+          <a class="inline-block min-w-11 py-3 font-medium text-mute no-underline hover:text-ink" href={n.href}>
+            {n.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="seg needs-js flex-none" role="group" aria-label="Show this site for">
+      <button type="button" data-m="home" aria-pressed="true" class="max-phone:px-1.5!" disabled>Home</button>
+      <button type="button" data-m="business" aria-pressed="false" class="max-phone:px-1.5!" disabled>Business</button>
+    </div>
+    <button
+      type="button"
+      id="mb"
+      class="needs-js hidden min-h-[46px] flex-none rounded-gct border border-edge px-[13px] font-semibold max-nav:block max-phone:px-[9px]"
+      aria-expanded="false"
+      aria-controls="nav"
+      disabled>Menu</button
+    >
+  </div>
+</header>
+<script>
+  import '../scripts/nav';
+</script>

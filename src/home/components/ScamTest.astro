@@ -1,0 +1,51 @@
+---
+import { mailBody, mailHead, scamStart, scamText, type MailLine } from '../data/scamFlags';
+
+const sections = [
+  { lines: mailHead, class: 'grid gap-1 border-b border-mail-rule px-[22px] py-[18px]' },
+  { lines: mailBody, class: 'grid gap-3.5 p-[22px]' },
+];
+const flags = [...mailHead, ...mailBody].filter((line: MailLine) => line.flag !== undefined).length;
+---
+
+<section class="band bg-cyan text-deep" id="scam">
+  <div class="wrap">
+    <h2>Can you catch the scam?</h2>
+    <p class="lead text-cyan-ink!">
+      This practice email has five warning signs. <span class="needs-js">Tap anything that looks wrong.</span> The bank is
+      made up; the tricks are real.
+    </p>
+    <div class="mt-[34px] grid grid-cols-[minmax(0,7fr)_minmax(0,4fr)] items-start gap-8 max-stack:grid-cols-1">
+      <div
+        class="mail overflow-hidden rounded-lg bg-paper text-mail-ink shadow-[0_18px_0_-6px_var(--color-cyan-shadow)]"
+        id="mail"
+      >
+        {
+          sections.map((section) => (
+            <div class={section.class}>
+              {section.lines.map((line) => (
+                <button
+                  type="button"
+                  class:list={{ fake: line.fakeButton }}
+                  data-f={line.flag}
+                  data-ok={line.flag === undefined ? '' : undefined}
+                  disabled
+                >
+                  {line.bold ? <b>{line.text}</b> : line.text}
+                </button>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+      <div class="needs-js max-stack:-order-1" aria-live="polite">
+        <div class="num leading-none" id="pn" style="font-size: clamp(64px, 9vw, 110px)">0/{flags}</div>
+        <p id="pt" class="mt-2.5 min-h-[5em] text-[18px] max-stack:min-h-[4em]">{scamStart}</p>
+        <button type="button" class="btn btn-dark mt-3.5" id="pr" disabled>{scamText.reveal}</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/scam';
+</script>

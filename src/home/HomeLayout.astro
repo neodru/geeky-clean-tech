@@ -1,0 +1,49 @@
+---
+// Layout for the homepage only. It has its own stylesheet (home.css) and does not
+// import tailwind.css, CustomStyles or Layout.astro, so the rest of the site keeps
+// its design. There is no <ClientRouter />: the page scripts run once, on a full load.
+import './home.css';
+
+import { Font } from 'astro:assets';
+
+import { I18N } from 'astrowind:config';
+
+import CommonMeta from '~/components/common/CommonMeta.astro';
+import Favicons from '~/components/Favicons.astro';
+import SiteHead from '~/components/common/SiteHead.astro';
+
+import type { MetaData as MetaDataType } from '~/types';
+
+export interface Props {
+  metadata?: MetaDataType;
+}
+
+const { metadata = {} } = Astro.props;
+const { language, textDirection } = I18N;
+---
+
+<!doctype html>
+<html lang={language} dir={textDirection}>
+  <head>
+    <CommonMeta />
+    <Favicons />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-space-grotesk" preload />
+    <Font cssVariable="--font-jetbrains-mono" />
+    <SiteHead {metadata} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // If a script file does not arrive, fall back to the no-JavaScript page.
+      addEventListener(
+        'error',
+        (event) => {
+          if (event.target.tagName === 'SCRIPT') document.documentElement.classList.remove('js');
+        },
+        true
+      );
+    </script>
+  </head>
+  <body data-mode="home">
+    <slot />
+  </body>
+</html>

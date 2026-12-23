@@ -1,0 +1,20 @@
+---
+import { email, phone, website } from '../data/site';
+---
+
+<footer class="band bg-footer">
+  <div class="wrap flex flex-wrap justify-between gap-x-16 gap-y-7">
+    <div>
+      <a class="logo -my-3 max-phone:text-base" href="#top">Geeky Clean Technology</a>
+      <p class="text-mute">Mobile and remote IT support, San Diego, California</p>
+    </div>
+    <div class="flex flex-col items-start">
+      <a class="inline-flex min-h-11 items-center underline" href={phone.href}>{phone.label}</a>
+      <a class="inline-flex min-h-11 items-center underline wrap-anywhere" href={`mailto:${email}`}>{email}</a>
+    </div>
+    <div>
+      <a class="inline-flex min-h-11 items-center underline" href={`https://${website}/`}>{website}</a>
+      <p class="text-mute">&copy; 2026 Geeky Clean Technology</p>
+    </div>
+  </div>
+</footer>

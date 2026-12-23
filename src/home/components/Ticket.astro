@@ -1,0 +1,56 @@
+---
+import { email, phone } from '../data/site';
+import { ticketText } from '../data/ticket';
+import { emptyTicket, ticketLines } from '../lib/ticket';
+---
+
+<section
+  class="band"
+  id="ticket"
+  style="background: linear-gradient(var(--color-dusk), var(--color-dusk-blue) 75%, var(--color-sunset) 130%)"
+>
+  <div class="wrap">
+    <h2>Your ticket is already half written</h2>
+    <p class="lead text-hero-ink!">
+      Everything you added on this page lands here. Add the details, then email it, or read it out when you call.
+    </p>
+    <div class="mt-[34px] grid grid-cols-2 items-start max-stack:grid-cols-1" style="gap: clamp(28px, 4vw, 56px)">
+      <form id="fm" class="needs-js *:[label]:mb-4 *:[label]:block *:[label]:font-semibold">
+        <div id="ci"><p>{ticketText.empty}</p></div>
+        <label for="fn">Your name<input id="fn" class="field" autocomplete="name" disabled /></label>
+        <label for="fr">Phone or email to reach you<input id="fr" class="field" disabled /></label>
+        <label for="fo"
+          >What's going on?<textarea
+            id="fo"
+            class="field"
+            rows="4"
+            placeholder="When it started, what you've tried"
+            disabled></textarea></label
+        >
+        <p class="text-[14px] text-hero-ink" data-secondary>Please leave out passwords and card numbers.</p>
+      </form>
+      <div>
+        <div class="slip">
+          <h3>Service request</h3>
+          <div
+            id="tx"
+            data-secondary
+            class="mt-3.5 min-h-[200px] font-data text-[14px] leading-[1.65] font-medium whitespace-pre-wrap wrap-anywhere"
+          >
+            {ticketLines(emptyTicket)}
+          </div>
+        </div>
+        <div class="mt-[22px] flex flex-wrap gap-3">
+          <a class="btn" id="te" href={`mailto:${email}`}>Open in my email</a>
+          <button type="button" class="btn btn-outline needs-js" id="tc" disabled>Copy ticket</button>
+        </div>
+        <p class="mt-4 text-status-ink wrap-anywhere" id="tm" aria-live="polite">
+          Nothing is sent from this page. Email it to {email} or call {phone.label}.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/ticket';
+</script>

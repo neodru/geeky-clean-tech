@@ -1,0 +1,60 @@
+---
+import Faq from './Faq.astro';
+
+const credentials = [
+  { title: 'Certified Ethical Hacker', detail: 'Trained to think like the person trying to get in' },
+  { title: 'U.S. Army veteran', detail: 'Service-Disabled Veteran-Owned Small Business' },
+  { title: 'Adjunct professor, graduate IT', detail: 'Plain English is part of the job' },
+  {
+    title: 'San Diego based',
+    detail: 'On site in Pacific Beach, La Jolla, Point Loma, University City and nearby. Remote support nationwide.',
+  },
+];
+
+const steps = [
+  { title: "Tell us what's wrong", detail: 'Call, or build a ticket below. We reply the same business day.' },
+  { title: 'We find the cause', detail: 'On site or by secure remote session, with a price before any repair.' },
+  { title: 'It works, and stays working', detail: 'Repairs and the parts we supply carry a 30-day warranty.' },
+];
+---
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="grid grid-cols-2 max-two:grid-cols-1" style="gap: clamp(32px, 6vw, 88px)">
+      <div>
+        <h2>You get Dru, not a call center</h2>
+        <p class="lead">
+          Dru Macasieb founded Geeky Clean Technology and is the technician who does the work. He teaches IT to graduate
+          students, which is why he can explain your router without making you feel small.
+        </p>
+        <p class="lead">
+          There is no storefront to haul a tower into. He comes to your home or office, connects remotely, or picks up
+          the device and brings it back.
+        </p>
+      </div>
+      <dl>
+        {
+          credentials.map((c) => (
+            <div class="border-t border-line py-4">
+              <dt class="font-display text-[22px] leading-[1.2] font-bold">{c.title}</dt>
+              <dd class="mt-1 text-mute">{c.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <ol class="mt-16 grid grid-cols-3 gap-1 max-two:grid-cols-1">
+      {
+        steps.map((step, i) => (
+          <li class:list={['p-[26px]', i === steps.length - 1 ? 'bg-cyan text-deep' : 'bg-panel']}>
+            <>
+              <h3>{step.title}</h3>
+              <p class="mt-2">{step.detail}</p>
+            </>
+          </li>
+        ))
+      }
+    </ol>
+    <Faq />
+  </div>
+</section>
