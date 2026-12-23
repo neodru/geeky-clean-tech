@@ -1,7 +1,7 @@
 // The ticket: everything added on the page, as text to send, email or copy.
 // Send posts to /api/contact, the same handler the contact page uses, and says "sent" only when the
 // server answers { ok: true }. Any other outcome keeps what was typed and says what went wrong.
-import { audiences, defaultEndpoint, limits, type Audience } from '../data/contact';
+import { audiences, defaultEndpoint, limits, requestTimeoutMs, type Audience } from '../data/contact';
 import { serviceName } from '../data/services';
 import { email, phone } from '../data/site';
 import { sendText, ticketText } from '../data/ticket';
@@ -58,20 +58,24 @@ function draw() {
 
   if (audience.value !== state.audience) audience.value = state.audience;
   const length = serverLength(leadFields(state).message);
-  lengthNote.hidden = length <= limits.message;
   lengthNote.textContent = length > limits.message ? sendText.tooLong(length, limits.message) : '';
 }
 
 /** Says what happened. Errors end with the phone number as a link, so there is always another way. */
 function say(kind: 'success' | 'error', message: string) {
-  status.hidden = false;
+  // The region is always in the page and only its text changes, so screen readers announce the message.
   status.dataset.kind = kind;
   const nodes: (string | Node)[] = [message];
   if (kind === 'error') {
-    const call = Object.assign(document.createElement('a'), { href: `tel:+16192899205`, textContent: phone.label });
+    const call = Object.assign(document.createElement('a'), { href: phone.href, textContent: phone.label });
     nodes.push(` ${sendText.callInstead} `, call, '.');
   }
   status.replaceChildren(...nodes);
+}
+
+function clearStatus() {
+  delete status.dataset.kind;
+  status.replaceChildren();
 }
 
 /* ---- Turnstile, only when the ticket is about to be used ---- */
@@ -87,7 +91,17 @@ function startTurnstile() {
   loadTurnstile()
     .then((api) => {
       turnstile = api;
-      widgetId = api.render(widget, { sitekey: widget.dataset.sitekey ?? '', theme: 'dark' });
+      widgetId = api.render(widget, {
+        sitekey: widget.dataset.sitekey ?? '',
+        theme: 'dark',
+        // If the check itself fails (blocked, broken), say so instead of asking to "press send again" forever.
+        'error-callback': () => {
+          verifyFailed = true;
+        },
+        'expired-callback': () => {
+          verifyFailed = false;
+        },
+      });
       verifyFailed = false;
     })
     .catch((err) => {
@@ -132,9 +146,11 @@ async function send() {
   }
 
   sending = true;
-  sendButton.disabled = true;
+  // aria-disabled, not disabled, so keyboard focus stays on the button while the request is out.
+  sendButton.setAttribute('aria-disabled', 'true');
   sendButton.textContent = sendText.sending;
-  status.hidden = true;
+  clearStatus();
+  const before = structuredClone(getState());
 
   const body = new FormData();
   for (const [key, value] of Object.entries(lead)) body.append(key, value);
@@ -142,10 +158,16 @@ async function send() {
   if (token) body.append('cf-turnstile-response', token);
 
   try {
-    const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body });
+    // A request that never answers (captive network, stalled server) must not freeze the form.
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body,
+      signal: AbortSignal.timeout(requestTimeoutMs),
+    });
     const result = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
     if (res.ok && result?.ok === true) {
-      sent();
+      sent(before);
     } else {
       // A 403 (failed check) or 422 (a field the server refused) carries a message worth showing.
       const actionable = (res.status === 403 || res.status === 422) && result?.error;
@@ -156,17 +178,29 @@ async function send() {
     say('error', sendText.offline);
   } finally {
     sending = false;
-    sendButton.disabled = false;
+    sendButton.removeAttribute('aria-disabled');
     sendButton.textContent = sendText.send;
     // Turnstile tokens are single use.
     if (turnstile && widgetId) turnstile.reset(widgetId);
   }
 }
 
-/** The server said ok. Start a fresh ticket, so the same one cannot go twice by accident. */
-function sent() {
-  for (const field of Object.values(fields)) field.value = '';
-  update({ name: '', email: '', phone: '', note: '', cart: [], gaps: false, est: false });
+/**
+ * The server said ok. Start a fresh ticket so the same one cannot go twice by accident, but only clear what
+ * is still what was sent: anything typed or added while the request was out belongs to the next ticket.
+ */
+function sent(before: ReturnType<typeof getState>) {
+  const now = getState();
+  const patch: Record<string, unknown> = {};
+  for (const [key, field] of Object.entries(fields)) {
+    if (field.value === before[key as keyof typeof before]) {
+      field.value = '';
+      patch[key] = '';
+    }
+  }
+  if (JSON.stringify(now.cart) === JSON.stringify(before.cart))
+    Object.assign(patch, { cart: [], gaps: false, est: false });
+  update(patch);
   say('success', sendText.sent);
 }
 

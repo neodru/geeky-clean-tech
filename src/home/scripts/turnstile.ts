@@ -2,7 +2,15 @@
 // token is read from the form's cf-turnstile-response field. The homepage loads it only when the
 // ticket is about to be used, so it costs nothing on first paint.
 interface Turnstile {
-  render(container: HTMLElement, options: { sitekey: string; theme?: 'dark' }): string;
+  render(
+    container: HTMLElement,
+    options: {
+      sitekey: string;
+      theme?: 'dark';
+      'error-callback'?: () => void;
+      'expired-callback'?: () => void;
+    }
+  ): string;
   reset(widgetId: string): void;
 }
 

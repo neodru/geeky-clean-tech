@@ -13,7 +13,7 @@ const turnstileStub = (injectToken: boolean) => `
     window.turnstile = {
       render(container, options) {
         const id = 'widget-' + ++widgets;
-        window.__turnstile = { sitekey: options.sitekey, theme: options.theme, resets: 0 };
+        window.__turnstile = { sitekey: options.sitekey, theme: options.theme, resets: 0, options };
         if (${injectToken}) {
           const field = document.createElement('input');
           field.type = 'hidden';
@@ -147,7 +147,7 @@ test.describe('success', () => {
     await send(page);
 
     // The request is out and unanswered: nothing says "sent" yet.
-    await expect(sendButton(page)).toBeDisabled();
+    await expect(sendButton(page)).toHaveAttribute('aria-disabled', 'true');
     await expect(sendButton(page)).toHaveText('Sending…');
     await expect.poll(() => sent.length).toBe(1);
     await expect(ticket(page)).not.toContainText('Your request is in');
@@ -436,14 +436,90 @@ test.describe('Turnstile', () => {
 
   test('is not loaded until the ticket is near, so it costs nothing on first paint', async ({ page }) => {
     const loaded: string[] = [];
-    await openTicket(page);
     page.on('request', (request) => request.url().includes('challenges.cloudflare.com') && loaded.push(request.url()));
+    await openTicket(page);
     // The hero is on screen and the ticket is thousands of pixels down.
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(500);
     expect(await page.evaluate(() => 'turnstile' in window)).toBe(false);
+    expect(loaded).toHaveLength(0);
     await page.locator('#ticket').scrollIntoViewIfNeeded();
     await expect.poll(() => page.evaluate(() => 'turnstile' in window)).toBe(true);
+  });
+});
+
+test.describe('hard cases', () => {
+  test('a request that never answers ends in the offline message, keeps the text and can be retried', async ({
+    page,
+  }) => {
+    await page.clock.install();
+    const { sent, state } = await openTicket(page);
+    state.gate = new Promise<void>(() => {}); // the server never answers
+    await fillIn(page);
+    await send(page);
+    await expect(sendButton(page)).toHaveText('Sending…');
+    await expect.poll(() => sent.length).toBe(1);
+
+    await page.clock.fastForward(21_000);
+    await expect(status(page)).toContainText('We could not reach the server.');
+    await expect(status(page).locator('a[href="tel:+16192899205"]')).toBeVisible();
+    await expect(sendButton(page)).toHaveText('Send my request');
+    await expect(sendButton(page)).not.toHaveAttribute('aria-disabled', 'true');
+    await expectKept(page);
+
+    state.gate = null;
+    await sendButton(page).click();
+    await expect(status(page)).toHaveText(SENT);
+  });
+
+  test('focus stays on the Send button while a request is out', async ({ page }) => {
+    const { state } = await openTicket(page);
+    let release!: () => void;
+    state.gate = new Promise<void>((resolve) => (release = resolve));
+    await fillIn(page);
+    await waitForToken(page);
+    await sendButton(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(sendButton(page)).toHaveText('Sending…');
+    await expect(sendButton(page)).toBeFocused();
+    release();
+    await expect(status(page)).toHaveText(SENT);
+    await expect(sendButton(page)).toBeFocused();
+  });
+
+  test('what is typed while the request is out is not wiped when it succeeds', async ({ page }) => {
+    const { state } = await openTicket(page);
+    let release!: () => void;
+    state.gate = new Promise<void>((resolve) => (release = resolve));
+    await fillIn(page);
+    await send(page);
+    await expect(sendButton(page)).toHaveText('Sending…');
+    await page.fill('#fo', 'A second problem: the router keeps restarting.');
+    await addService(page, 'network');
+    release();
+    await expect(status(page)).toHaveText(SENT);
+    await expect(page.locator('#fn')).toHaveValue(''); // unchanged since sending, so cleared
+    await expect(page.locator('#fo')).toHaveValue('A second problem: the router keeps restarting.');
+    await expect(page.locator('#tx')).toContainText('Network support');
+  });
+
+  test('the status region is always in the page, so its text is announced', async ({ page }) => {
+    await openTicket(page);
+    await expect(page.locator('#fs')).toHaveAttribute('role', 'status');
+    await expect(page.locator('#fs')).not.toHaveAttribute('hidden', /.*/);
+    await expect(page.locator('#fs')).toBeEmpty();
+  });
+
+  test('if the Turnstile widget itself fails, the visitor is told and nothing is sent', async ({ page }) => {
+    const { sent } = await openTicket(page, { token: false });
+    await fillIn(page);
+    type Stub = { __turnstile?: { options: Record<string, () => void> } };
+    await expect.poll(() => page.evaluate(() => Boolean((window as unknown as Stub).__turnstile))).toBe(true);
+    await page.evaluate(() => (window as unknown as Stub).__turnstile!.options['error-callback']());
+    await sendButton(page).click();
+    await expect(status(page)).toContainText('The security check could not load.');
+    expect(sent).toHaveLength(0);
+    await expectKept(page);
   });
 });
 

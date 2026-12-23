@@ -33,3 +33,6 @@ export const limits = { message: 5000, name: 200, email: 254, phone: 40 };
 
 /** Where the form posts. The page passes the build's PUBLIC_CONTACT_FORM_ENDPOINT if there is one. */
 export const defaultEndpoint = '/api/contact';
+
+/** How long a send may take before the visitor is told the server could not be reached. */
+export const requestTimeoutMs = 20_000;
