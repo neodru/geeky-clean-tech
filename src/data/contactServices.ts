@@ -1,7 +1,7 @@
 // "Service needed" choices on the contact form. Shared by src/pages/contact.astro
 // (the dropdown) and functions/api/contact.ts (the server-side allowlist), so a
 // choice the form offers is always one the server accepts. Keep this file free
-// of "~/" aliases and Astro imports: the Pages Function bundles it directly.
+// of "~/" aliases and Astro imports: the contact handler bundles it directly.
 import catalog from './catalog.json';
 
 export interface ContactServiceOption {
@@ -28,6 +28,8 @@ const SERVICES: ContactServiceOption[] = [
   { value: 'Network Support', slug: 'network-support' },
   { value: 'Computer Repair', slug: 'computer-repair' },
   { value: 'Remote Support', slug: 'remote-support' },
+  // Linked from src/pages/web-design.astro.
+  { value: 'Web Design & Management', slug: 'web-design' },
   // Tiers linked from src/pages/monthly-technology-concierge.astro.
   { value: 'Monthly Technology Concierge', slug: 'monthly-concierge', plans: ['essential', 'executive', 'premier'] },
 ];

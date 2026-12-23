@@ -109,3 +109,16 @@ test('changing package to service clears stale plan', async ({ page }) => {
   await page.getByLabel('Service needed').selectOption('Home IT Support');
   await expect(page.locator('[data-plan-field]')).toHaveValue('');
 });
+
+test('web design quote buttons open the contact form with the service preselected', async ({ page }) => {
+  await page.goto('/web-design');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  const quotes = page.getByRole('main').getByRole('link', { name: 'Request a quote', exact: true });
+  expect(await quotes.count()).toBeGreaterThan(1);
+  for (const href of await quotes.evaluateAll((links) => links.map((link) => link.getAttribute('href')))) {
+    expect(href).toBe('/contact?service=web-design');
+  }
+  await quotes.first().click();
+  await expect(page).toHaveURL(/\/contact\/?\?service=web-design/);
+  await expect(page.getByLabel('Service needed')).toHaveValue('Web Design & Management');
+});

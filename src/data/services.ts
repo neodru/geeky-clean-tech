@@ -90,7 +90,7 @@ export const services: Service[] = [
       {
         title: 'How is home IT support priced?',
         description:
-          'Home diagnostic visits are $80, credited toward the first hour of repair, then $155 per hour. Business initial visits are $175 and include the first hour. Setup, security, and training services are priced individually on our pricing page. You will know the cost before we begin.',
+          'Diagnostic visits are $80, waived with every repair. If you decide not to repair, $80 is all you pay. Repairs are $155 per hour in 15-minute steps, with an $80 minimum. Setup, security, and training services are priced individually on our pricing page. You will know the cost before we begin.',
       },
       {
         title: 'Can you help set up a home office?',
@@ -240,7 +240,7 @@ export const services: Service[] = [
       {
         title: 'What does a Fractional CTO cost?',
         description:
-          'Strategic and diagnostic work is billed at $175/hour. Implementation and technician time is billed at $155/hour. Retainer plans are also available.',
+          'All business work, including support, strategy, and fractional CTO, is $175 for the first hour, diagnosis included, and billed even if work stops there. After that it is $155/hour in 15-minute steps. Retainer plans are also available.',
       },
       {
         title: 'Can you support remote or hybrid teams?',

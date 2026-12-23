@@ -1,4 +1,4 @@
-# Cloudflare Pages redirects. Template demo pages that were live and indexed
+# Cloudflare redirects (served by Workers static assets). Template demo pages that were live and indexed
 # before launch; send visitors (and search engines) somewhere useful.
 
 /homes/*                                        /  301

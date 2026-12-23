@@ -12,24 +12,24 @@ import { HOURLY_RATE, formatHours, formatPrice, priceFor, serviceBundles, servic
 
 const metadata = {
   title: 'Pricing | San Diego IT Support Rates | Geeky Clean Technology',
-  description: `Transparent pricing for Geeky Clean Technology: service packages, a full menu of setup and security services at $${HOURLY_RATE}/hr, an $80 home diagnostic credited toward your first hour of repair, a $175 business initial visit that includes the first hour, business IT at $155/hr, fractional CTO at $175/hr, emergency response, and monthly concierge plans from $435/month.`,
+  description:
+    'San Diego IT support pricing: $80 home diagnostic, waived with every repair. Business $175 first hour, then $155/hr. Monthly plans from $435.',
 };
 
 // Single source for the rate card so the table and cards stay in sync.
 const rateCard = [
-  {
-    service: 'Diagnostic & troubleshooting visit (homes, seniors, individuals)',
-    first: '$80 diagnostic, credited toward first hour of repair',
-    after: '$155/hr',
-  },
-  { service: 'Business initial visit (diagnostic + first hour)', first: '$175', after: '$155/hr' },
+  { service: 'Home & senior diagnostic (waived with every repair)', first: '$80', after: '—' },
+  { service: 'Home & senior repairs (15-minute steps, $80 minimum)', first: '$155/hr', after: '$155/hr' },
   {
     service: 'Catalog services (setup, security & training)',
     first: `$${HOURLY_RATE}/hr`,
     after: `$${HOURLY_RATE}/hr`,
   },
-  { service: 'Business implementation & technician time', first: '$155/hr', after: '$155/hr' },
-  { service: 'Business strategy & fractional CTO', first: '$175/hr', after: '$175/hr' },
+  {
+    service: 'Business IT: support, strategy & fractional CTO (diagnosis included, 15-minute steps after)',
+    first: '$175',
+    after: '$155/hr',
+  },
   { service: 'Emergency, after-hours & security incident response', first: '$250', after: '$200/hr' },
 ];
 
@@ -189,8 +189,8 @@ const plans = [
         price: 80,
         period: 'diagnostic',
         items: [
-          { description: '$80 diagnostic fee, credited toward the first hour of repair' },
-          { description: '$155/hour after the first hour' },
+          { description: '$80 diagnostic, waived with every repair' },
+          { description: '$155/hour for repairs, in 15-minute steps ($80 minimum)' },
           { description: 'On-site at your home or remote' },
           { description: 'Patient, jargon-free help for seniors and families' },
         ],
@@ -204,12 +204,11 @@ const plans = [
       {
         title: 'Business / Fractional CTO',
         subtitle: 'Small business IT & strategy',
-        price: 155,
-        period: 'per hour',
+        price: 175,
+        period: 'first hour',
         items: [
-          { description: 'Implementation & technician time ($155/hr)' },
-          { description: '$175 initial visit covers the diagnostic and the first hour' },
-          { description: 'Strategy & roadmapping ($175/hr)' },
+          { description: 'Support, strategy & fractional CTO: $175 first hour, diagnosis included' },
+          { description: '$155/hour after, in 15-minute steps' },
           { description: 'Cloud, email, networking, and cybersecurity' },
           { description: 'Retainer plans available' },
         ],
@@ -362,11 +361,11 @@ const plans = [
       {
         title: 'How does the $80 diagnostic work?',
         description:
-          'When something is not working and the cause is unknown, we start with a diagnostic and troubleshooting visit. The diagnostic fee is $80 for homes, seniors and individuals, and it is credited toward the first hour of repair. Additional time is billed at $155 per hour, and we confirm the expected cost before going further. Business clients start with a $175 initial visit that covers the diagnostic and the first hour, the same for remote and on-site.',
+          'When something is not working and the cause is unknown, we start with a diagnostic for $80. If you go ahead with a repair, the $80 is waived. If you decide not to repair, $80 is all you pay. Repairs are $155 per hour in 15-minute steps, with an $80 minimum, and we confirm the expected cost before going further.',
       },
       {
-        title: 'Does the diagnostic fee apply to menu services and packages?',
-        description: `No. The diagnostic fee and initial visit apply to diagnostic and troubleshooting visits. Services on the menu and packages are priced as listed, based on $${HOURLY_RATE} per hour.`,
+        title: 'Does the $80 diagnostic apply to menu services and packages?',
+        description: `No. The $80 diagnostic applies to home and senior troubleshooting visits. Services on the menu and packages are priced as listed, based on $${HOURLY_RATE} per hour.`,
       },
       {
         title: 'What if a service takes longer than the listed time?',
@@ -374,9 +373,9 @@ const plans = [
           'Listed prices are based on how long a job usually takes. Services marked "from" can vary, such as recovering a hacked account or removing a virus. If more time is needed, we tell you and get your approval before continuing.',
       },
       {
-        title: 'Why are there two business rates?',
+        title: 'How does business billing work?',
         description:
-          'Strategy and fractional CTO work are billed at $175/hour. Business diagnostics start with the $175 initial visit, which includes the first hour, and implementation and standard technician labor are billed at $155/hour.',
+          'All business work, including support, strategy, and fractional CTO, is $175 for the first hour, diagnosis included, and billed even if work stops there. After that it is $155/hour in 15-minute steps.',
       },
       {
         title: 'Are parts, software, or licenses included?',
@@ -433,8 +432,8 @@ const plans = [
         Hardware, software, subscriptions, licenses, and replacement parts are not included.
       </p>
       <p>
-        The diagnostic fee and business initial visit apply to diagnostic and troubleshooting visits. Package prices are
-        fixed for the listed services.
+        The $80 diagnostic applies to home and senior troubleshooting visits and is waived with every repair. Package
+        prices are fixed for the listed services.
       </p>
     </div>
   </WidgetWrapper>

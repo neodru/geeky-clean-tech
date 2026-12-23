@@ -3,7 +3,7 @@ title: 'Terms of Service'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated_: November 12, 2026
+_Last updated_: December 23, 2026
 
 These Terms of Service apply to IT services performed by Geeky Clean Technology ("GCT", "we", "us") and to use of this website. By approving a quote or work order (by signature, or by replying "Approved" by email or text), scheduling service, or paying an invoice, you accept the Service Terms below. Clients who have signed a Master Services Agreement with GCT are governed by that agreement first; these terms apply only where it is silent.
 
@@ -11,9 +11,9 @@ These Terms of Service apply to IT services performed by Geeky Clean Technology 
 
 ### Fees
 
-- **Initial visit (business clients):** $175, non-refundable. It covers the diagnostic visit and the first hour of service. The fee is the same for remote and on-site visits and is not credited toward other work.
-- **Diagnostic fee (residential clients):** $80, non-refundable. It does not cover repair time. It is credited toward the first hour of repair (for hourly repairs) or toward the line-item repair cost.
-- **Labor:** $155 per hour after the first hour, prorated to the nearest 15 minutes.
+- **Initial visit (business clients):** $175 for the first hour, with the diagnosis included. It is billed even if work stops there. The fee is the same for remote and on-site visits and is not credited toward other work.
+- **Diagnostic (residential clients):** $80, waived if you go ahead with a repair. If you decide not to repair, $80 is all you pay.
+- **Labor:** $155 per hour in 15-minute steps. Residential repairs have an $80 minimum. Business labor after the first hour is $155 per hour in 15-minute steps.
 - **Parts:** parts sourced by GCT include a 10% procurement fee.
 - **After-hours, security or emergency response:** $250 for the first hour and $200 per hour after that.
 - Estimates may change after further inspection. We will tell you before any additional work is performed. Sales tax is added where required.

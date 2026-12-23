@@ -11,12 +11,14 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "preview:worker": "npm run build && wrangler dev",
     "sync:catalog": "node scripts/sync-catalog.mjs",
     "astro": "astro",
     "check": "npm run check:astro && npm run check:eslint && npm run check:prettier",
     "check:astro": "astro check",
     "check:eslint": "eslint .",
     "check:prettier": "prettier --check .",
+    "check:worker": "wrangler deploy --dry-run",
     "fix": "npm run fix:eslint && npm run fix:prettier",
     "fix:eslint": "eslint --fix .",
     "fix:prettier": "prettier -w .",
@@ -68,7 +70,8 @@
     "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.66.0"
+    "typescript-eslint": "^8.66.0",
+    "wrangler": "^4.171.1"
   },
   "overrides": {
     "yaml": ">=2.8.3",

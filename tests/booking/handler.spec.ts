@@ -15,7 +15,7 @@ const bundlePath = join(bundleDir, 'contact.cjs');
 buildSync({
   stdin: {
     contents:
-      "export * from './functions/api/contact.ts'; export { allowedContactServices } from './src/data/contactServices.ts';",
+      "export * from './functions/api/contact.ts'; export { allowedContactServices } from './src/data/contactServices.ts'; export { default as worker } from './worker/index.ts';",
     resolveDir: fileURLToPath(new URL('../../', import.meta.url)),
     loader: 'ts',
   },
@@ -24,13 +24,15 @@ buildSync({
   platform: 'node',
   format: 'cjs',
 });
-const { onRequestPost, validate, notionPage, allowedContactServices } = createRequire(import.meta.url)(
+const { onRequestPost, validate, notionPage, allowedContactServices, worker } = createRequire(import.meta.url)(
   bundlePath
 ) as typeof import('../../functions/api/contact') &
-  Pick<typeof import('../../src/data/contactServices'), 'allowedContactServices'>;
+  Pick<typeof import('../../src/data/contactServices'), 'allowedContactServices'> & {
+    worker: (typeof import('../../worker/index'))['default'];
+  };
 test.afterAll(() => rmSync(bundleDir, { recursive: true, force: true }));
 
-// Exercise the actual Pages Function with only the external Notion call mocked.
+// Exercise the actual contact handler with only the external Notion call mocked.
 // These checks do not establish persistence in a real Notion database.
 for (const selection of [
   { service: 'Wi-Fi & Home Network Fix', plan: '' },
@@ -41,7 +43,7 @@ for (const selection of [
     notionService: 'Package: New Phone Made Easy',
   },
 ]) {
-  test(`Pages Function writes complete ${selection.service} payload once`, async () => {
+  test(`Contact handler writes complete ${selection.service} payload once`, async () => {
     const lead = { ...syntheticLead(), service: selection.service, plan: selection.plan };
     const form = new FormData();
     for (const [key, value] of Object.entries(lead)) form.set(key, value);
@@ -138,7 +140,10 @@ test('integration preflight rejects production, mismatched targets, and producti
   const probe = (host: string, env = valid) =>
     onRequestGet({ request: new Request(`https://${host}/api/booking-test-target`), env });
   expect(probe('abc.project.pages.dev').status).toBe(200);
+  expect(probe('branch-geeky-clean-tech.account.workers.dev').status).toBe(200);
   expect(probe('project.pages.dev').status).toBe(404);
+  expect(probe('workers.dev').status).toBe(404);
+  expect(probe('branch-geeky-clean-tech.account.workers.dev.evil.example').status).toBe(404);
   expect(probe('geekycleantechnology.com').status).toBe(404);
   expect(probe('abc.project.pages.dev', { ...valid, NOTION_DATABASE_ID: 'different' }).status).toBe(404);
   expect(
@@ -153,4 +158,44 @@ test('integration preflight rejects production, mismatched targets, and producti
       env: { ...valid, TURNSTILE_SECRET_KEY: 'production-secret' },
     }).status
   ).toBe(404);
+});
+
+test('Worker routes /api requests to the handlers and everything else to static assets', async () => {
+  const assetRequests: string[] = [];
+  const env = {
+    ASSETS: {
+      fetch: async (request: Request) => {
+        assetRequests.push(`${request.method} ${new URL(request.url).pathname}`);
+        return new Response('static 404 page', { status: 404 });
+      },
+    },
+  };
+  const send = (method: string, path: string, init: RequestInit = {}) =>
+    worker.fetch(new Request(`https://test.example${path}`, { method, ...init }), env);
+  const emptyForm = () => ({ body: new FormData(), headers: { Accept: 'application/json' } });
+
+  // The contact handler answers POSTs, with or without a trailing slash.
+  expect((await send('POST', '/api/contact', emptyForm())).status).toBe(422);
+  expect((await send('POST', '/api/contact/', emptyForm())).status).toBe(422);
+  // A plain form post (no JavaScript) is redirected back to the contact page.
+  const plain = await send('POST', '/api/contact', { body: new FormData() });
+  expect(plain.status).toBe(303);
+  expect(plain.headers.get('Location')).toBe('https://test.example/contact/#send-error');
+  // The preflight stays hidden outside a configured test preview.
+  expect((await send('GET', '/api/booking-test-target')).status).toBe(404);
+  expect(assetRequests).toEqual([]);
+
+  // Reads without a handler get the static 404 page; other methods are refused.
+  expect((await send('GET', '/api/contact')).status).toBe(404);
+  expect((await send('HEAD', '/api/unknown')).status).toBe(404);
+  expect(assetRequests).toEqual(['GET /api/contact', 'HEAD /api/unknown']);
+  for (const [method, path] of [
+    ['PUT', '/api/contact'],
+    ['POST', '/api/booking-test-target'],
+    ['POST', '/api/unknown'],
+    ['DELETE', '/api'],
+  ]) {
+    expect((await send(method, path)).status, `${method} ${path}`).toBe(405);
+  }
+  expect(assetRequests).toHaveLength(2);
 });
