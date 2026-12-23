@@ -46,8 +46,8 @@ function drawPanel() {
     `<div class="st"><span>${done ? houseText.allClear : houseText.count(count, total)}</span>` +
     `<span id="pips">${rooms[mode].map((_, i) => `<i class="${i < count ? 'y' : ''}"></i>`).join('')}</span></div>` +
     (room
-      ? `<h3>${room.title}</h3><p>${room.text}</p><button type="button" class="btn add" data-add="${room.service}"></button>`
-      : `<h3>${houseText.wrong(houseText.place[mode])}</h3><p>${houseText.hint}</p>`) +
+      ? `<h2>${room.title}</h2><p>${room.text}</p><button type="button" class="btn add" data-add="${room.service}"></button>`
+      : `<h2>${houseText.wrong(houseText.place[mode])}</h2><p>${houseText.hint}</p>`) +
     (done ? ' <button type="button" class="btn btn-outline" id="again">' + houseText.again + '</button>' : '');
   const add = panel.querySelector<HTMLElement>('[data-add]');
   if (add) paintAddButton(add);

@@ -191,8 +191,9 @@
   #con {
     @apply mt-[26px] min-h-[208px] rounded-lg border border-console-edge bg-console p-[18px];
   }
-  #con h3 {
-    @apply mb-1.5;
+  /* An h2 so the page's headings stay in order after the h1; it is drawn at the size of a card title. */
+  #con h2 {
+    @apply mb-1.5 text-[21px] tracking-[-0.01em];
   }
   #con p {
     @apply text-console-ink;

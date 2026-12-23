@@ -174,6 +174,7 @@ export function sky(): string {
   for (let i = 0; i < 90; i++)
     g += `<circle cx="${(rnd() * 1400) | 0}" cy="${(rnd() * 380) | 0}" r="${(rnd() * 1.3 + 0.5).toFixed(1)}" fill="#dbe8ff" opacity="${(rnd() * 0.6 + 0.25).toFixed(2)}"/>`;
   g += `<path class="moon" d="M1010 84a46 46 0 1 0 36 66a38 38 0 0 1-36-66z" fill="#ffeccb"/>`;
+  const panes = ['', '', '', '', '', ''];
   let x = 0,
     n = 0;
   while (x < 1400) {
@@ -182,10 +183,11 @@ export function sky(): string {
       y = 650 - h;
     g += r(x, y, w, h + 20, '#122347', '', 0);
     for (let a = y + 12; a < 630; a += 20)
-      for (let b = x + 8; b < x + w - 10; b += 15)
-        if (rnd() > 0.45) g += `<rect x="${b}" y="${a}" width="7" height="10" class="pane" data-n="${n++ % 6}"/>`;
+      for (let b = x + 8; b < x + w - 10; b += 15) if (rnd() > 0.45) panes[n++ % 6] += `M${b} ${a}h7v10h-7z`;
     x += w + 4;
   }
+  // The windows light up in six groups, so each group is one path of small rectangles, not a few hundred elements.
+  g += panes.map((d, k) => `<path class="pane" data-n="${k}" d="${d}"/>`).join('');
   g += r(0, 650, 1400, 110, '#0c1a33', '', 0);
   return g;
 }
