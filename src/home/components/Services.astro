@@ -22,9 +22,14 @@ import { addLabel, servicesFor, servicesLead } from '../data/services';
                   <li>{item}</li>
                 ))}
               </ul>
-              <button type="button" class="btn add needs-js" data-add={s.key} aria-pressed="false" disabled>
-                {addLabel(s.key)}
-              </button>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" class="btn add needs-js" data-add={s.key} aria-pressed="false" disabled>
+                  {addLabel(s.key)}
+                </button>
+                <a class="btn btn-outline" href={s.href}>
+                  Read about {s.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}
+                </a>
+              </div>
             </div>
           </details>
         ))

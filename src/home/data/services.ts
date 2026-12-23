@@ -6,6 +6,8 @@ export type ServiceKey =
 export interface Service {
   key: ServiceKey;
   name: string;
+  /** The live page for this service. */
+  href: string;
   summary: string;
   audience: Mode | 'both';
   items: string[];
@@ -14,6 +16,7 @@ export interface Service {
 export const services: Service[] = [
   {
     key: 'home',
+    href: '/home-it-support',
     name: 'Home IT support',
     audience: 'home',
     summary: 'Devices, Wi-Fi, printers and smart home',
@@ -21,6 +24,7 @@ export const services: Service[] = [
   },
   {
     key: 'senior',
+    href: '/senior-tech-support',
     name: 'Senior tech support',
     audience: 'home',
     summary: 'Patient help for older adults and their families',
@@ -32,6 +36,7 @@ export const services: Service[] = [
   },
   {
     key: 'concierge',
+    href: '/monthly-technology-concierge',
     name: 'Monthly support',
     audience: 'both',
     summary: 'One person who already knows your setup',
@@ -43,6 +48,7 @@ export const services: Service[] = [
   },
   {
     key: 'repair',
+    href: '/computer-repair',
     name: 'Computer repair',
     audience: 'both',
     summary: 'Mac and PC diagnostics, upgrades and tune-ups',
@@ -50,6 +56,7 @@ export const services: Service[] = [
   },
   {
     key: 'network',
+    href: '/network-support',
     name: 'Network support',
     audience: 'both',
     summary: 'Wi-Fi that reaches the whole building',
@@ -57,6 +64,7 @@ export const services: Service[] = [
   },
   {
     key: 'remote',
+    href: '/remote-support',
     name: 'Remote support',
     audience: 'both',
     summary: 'Same-day help without a visit',
@@ -68,6 +76,7 @@ export const services: Service[] = [
   },
   {
     key: 'backup',
+    href: '/data-recovery',
     name: 'Data recovery and backup',
     audience: 'both',
     summary: 'Photos, documents and business files',
@@ -79,6 +88,7 @@ export const services: Service[] = [
   },
   {
     key: 'security',
+    href: '/cybersecurity',
     name: 'Cybersecurity',
     audience: 'both',
     summary: 'Scam recovery, audits and incident response',
@@ -90,6 +100,7 @@ export const services: Service[] = [
   },
   {
     key: 'business',
+    href: '/business-it-services',
     name: 'Business IT services',
     audience: 'business',
     summary: 'Managed IT and a fractional CTO',
@@ -102,6 +113,7 @@ export const services: Service[] = [
   },
   {
     key: 'web',
+    href: '/web-design',
     name: 'Web design',
     audience: 'business',
     summary: 'Fast sites, hosted and looked after',

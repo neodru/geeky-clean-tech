@@ -3,11 +3,12 @@ import Faq from './Faq.astro';
 
 const credentials = [
   { title: 'Certified Ethical Hacker', detail: 'Trained to think like the person trying to get in' },
-  { title: 'U.S. Army veteran', detail: 'Service-Disabled Veteran-Owned Small Business' },
+  { title: 'U.S. Army veteran', detail: 'Veteran-owned' },
   { title: 'Adjunct professor, graduate IT', detail: 'Plain English is part of the job' },
   {
     title: 'San Diego based',
     detail: 'On site in Pacific Beach, La Jolla, Point Loma, University City and nearby. Remote support nationwide.',
+    link: { href: '/service-area', label: 'See the full service area' },
   },
 ];
 
@@ -31,6 +32,8 @@ const steps = [
           There is no storefront to haul a tower into. He comes to your home or office, connects remotely, or picks up
           the device and brings it back.
         </p>
+        {/* DRAFT: needs Dru's approval */}
+        <p class="mt-3.5"><a class="btn btn-outline" href="/about">More about Dru</a></p>
       </div>
       <dl>
         {
@@ -38,6 +41,14 @@ const steps = [
             <div class="border-t border-line py-4">
               <dt class="font-display text-[22px] leading-[1.2] font-bold">{c.title}</dt>
               <dd class="mt-1 text-mute">{c.detail}</dd>
+              {c.link && (
+                <dd>
+                  {/* DRAFT: needs Dru's approval */}
+                  <a class="inline-flex min-h-11 items-center underline" href={c.link.href}>
+                    {c.link.label}
+                  </a>
+                </dd>
+              )}
             </div>
           ))
         }
