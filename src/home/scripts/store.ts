@@ -5,6 +5,7 @@ import { exampleChecked } from '../data/checkup';
 import { minimumHours } from '../lib/pricing';
 import type { ServiceKey } from '../data/services';
 import type { Mode } from '../data/site';
+import { audienceFor, type Audience } from '../data/contact';
 
 export interface State {
   mode: Mode;
@@ -24,7 +25,11 @@ export interface State {
   /** Warning signs found in the practice email. */
   hit: number[];
   name: string;
-  reply: string;
+  email: string;
+  phone: string;
+  /** "Who is this for?". Follows Home/Business until the visitor picks one. */
+  audience: Audience;
+  audienceChosen: boolean;
   note: string;
 }
 
@@ -40,7 +45,10 @@ const state: State = {
   est: false,
   hit: [],
   name: '',
-  reply: '',
+  email: '',
+  phone: '',
+  audience: audienceFor('home'),
+  audienceChosen: false,
   note: '',
 };
 
@@ -60,5 +68,11 @@ export function update(patch: Partial<State>): void {
 export function setMode(mode: Mode): void {
   if (mode === state.mode) return;
   const rate = state.rate === 'urgent' ? 'urgent' : mode;
-  update({ mode, sel: null, rate, hrs: Math.max(state.hrs, minimumHours(rate)) });
+  update({
+    mode,
+    sel: null,
+    rate,
+    hrs: Math.max(state.hrs, minimumHours(rate)),
+    ...(state.audienceChosen ? {} : { audience: audienceFor(mode) }),
+  });
 }

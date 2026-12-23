@@ -346,6 +346,23 @@
   .field {
     @apply mt-1.5 block min-h-12 w-full rounded-gct border border-field bg-ground px-3.5 py-3;
   }
+  /* send result: success and error, shown under the Send button */
+  #fs {
+    @apply rounded-gct border border-edge bg-console px-4 py-3 text-status-ink;
+  }
+  #fs[data-kind='success'] {
+    @apply border-cyan;
+  }
+  #fs[data-kind='error'] {
+    @apply border-fault;
+  }
+  #fs a,
+  #fl {
+    @apply underline;
+  }
+  #fl {
+    @apply rounded-gct border border-fault bg-console px-4 py-3;
+  }
   .slip {
     @apply rounded-t-lg bg-paper px-6 pt-[26px] pb-10 text-slip-ink;
     clip-path: polygon(
