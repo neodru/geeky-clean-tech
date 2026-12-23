@@ -240,7 +240,7 @@ export const services: Service[] = [
       {
         title: 'What does a Fractional CTO cost?',
         description:
-          'Strategy, roadmapping, and fractional CTO work is billed at $175/hour. Business repairs and support are $175 for the first hour, diagnosis included, then $155/hour in 15-minute steps. Retainer plans are also available.',
+          'All business work, including support, strategy, and fractional CTO, is $175 for the first hour, diagnosis included, and billed even if work stops there. After that it is $155/hour in 15-minute steps. Retainer plans are also available.',
       },
       {
         title: 'Can you support remote or hybrid teams?',

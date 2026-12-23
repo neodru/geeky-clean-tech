@@ -12,7 +12,8 @@ import { HOURLY_RATE, formatHours, formatPrice, priceFor, serviceBundles, servic
 
 const metadata = {
   title: 'Pricing | San Diego IT Support Rates | Geeky Clean Technology',
-  description: `Transparent pricing for Geeky Clean Technology: service packages, a full menu of setup and security services at $${HOURLY_RATE}/hr, an $80 diagnostic, business IT and fractional CTO at $155–$175/hr, emergency response, and monthly concierge plans from $435/month.`,
+  description:
+    'San Diego IT support pricing: $80 home diagnostic, waived with every repair. Business $175 first hour, then $155/hr. Monthly plans from $435.',
 };
 
 // Single source for the rate card so the table and cards stay in sync.
@@ -25,11 +26,10 @@ const rateCard = [
     after: `$${HOURLY_RATE}/hr`,
   },
   {
-    service: 'Business repairs & support (diagnosis included, 15-minute steps after)',
+    service: 'Business IT: support, strategy & fractional CTO (diagnosis included, 15-minute steps after)',
     first: '$175',
     after: '$155/hr',
   },
-  { service: 'Business strategy, roadmapping & fractional CTO', first: '$175/hr', after: '$175/hr' },
   { service: 'Emergency, after-hours & security incident response', first: '$250', after: '$200/hr' },
 ];
 
@@ -207,9 +207,8 @@ const plans = [
         price: 175,
         period: 'first hour',
         items: [
-          { description: 'Repairs & support: $175 first hour, diagnosis included' },
+          { description: 'Support, strategy & fractional CTO: $175 first hour, diagnosis included' },
           { description: '$155/hour after, in 15-minute steps' },
-          { description: 'Strategy, roadmapping & fractional CTO ($175/hr)' },
           { description: 'Cloud, email, networking, and cybersecurity' },
           { description: 'Retainer plans available' },
         ],
@@ -374,9 +373,9 @@ const plans = [
           'Listed prices are based on how long a job usually takes. Services marked "from" can vary, such as recovering a hacked account or removing a virus. If more time is needed, we tell you and get your approval before continuing.',
       },
       {
-        title: 'Why are there two business rates?',
+        title: 'How does business billing work?',
         description:
-          'Business repairs and support are $175 for the first hour, diagnosis included, and billed even if work stops there. After that it is $155/hour in 15-minute steps. Strategy, roadmapping, and fractional CTO work is $175/hour.',
+          'All business work, including support, strategy, and fractional CTO, is $175 for the first hour, diagnosis included, and billed even if work stops there. After that it is $155/hour in 15-minute steps.',
       },
       {
         title: 'Are parts, software, or licenses included?',
