@@ -1,0 +1,85 @@
+---
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Layout from '~/layouts/PageLayout.astro';
+
+const metadata = {
+  title: 'Support Request | Geeky Clean Technology',
+  ignoreTitleTemplate: true,
+  description:
+    'Open an IT support request with Geeky Clean Technology. Tell us the issue, the device, and how it affects you.',
+};
+
+// Public Notion form for the Support Form Intake database. Spam is filtered after submission
+// by the support intake script, because Notion forms have no bot check of their own.
+const formPath = 'f66c6d4311a448bb989ecb6004a6348e';
+const notionSite = 'https://fantastic-viscount-527.notion.site';
+const formUrl = `${notionSite}/${formPath}`;
+const embedUrl = `${notionSite}/ebd//${formPath}`;
+---
+
+<Layout metadata={metadata}>
+  <!-- DRAFT: needs Dru's approval (all copy on this page) -->
+  <div class="relative">
+    <div class="cyber-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+    <Hero>
+      <Fragment slot="title">
+        <span class="font-heading text-white tracking-wide">Open a Support Request</span>
+      </Fragment>
+      <Fragment slot="subtitle">
+        <span class="block text-2xl font-heading text-primary mb-4 text-glow">Tell us what is going wrong.</span>
+        <span class="text-lg text-muted max-w-3xl mx-auto block">
+          Share the issue, the device or service affected, and whether you can still work. Please leave out passwords,
+          verification codes, and card details.
+        </span>
+      </Fragment>
+    </Hero>
+  </div>
+
+  <section aria-labelledby="support-form-heading" class="relative max-w-3xl mx-auto px-4 sm:px-6 pb-12 md:pb-16">
+    <h2 id="support-form-heading" class="sr-only">Support request form</h2>
+    <!-- Closed by default so Notion's scripts and cookies load only when the visitor asks for the form. -->
+    <details class="glass-card p-2 sm:p-4">
+      <summary class="btn btn-primary w-full cursor-pointer list-none">Open the request form</summary>
+      <p class="my-3 text-center text-sm text-muted">This form is provided by Notion, which sets its own cookies.</p>
+      <iframe
+        src={embedUrl}
+        title="Geeky Clean Technology support request form"
+        class="block w-full h-screen rounded-lg bg-page-dark [color-scheme:dark]"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </details>
+    <p class="mt-4 text-center text-sm text-muted">
+      Form not loading?
+      <a href={formUrl} class="text-primary underline underline-offset-2" target="_blank" rel="noopener noreferrer"
+        >Open it in a new tab</a
+      >, or call or text
+      <a href="tel:+16192899205" class="text-primary underline underline-offset-2">619-289-9205</a>.
+    </p>
+  </section>
+
+  <CallToAction
+    title="Need a hand right now?"
+    subtitle="Call or text and we will talk it through."
+    actions={[{ variant: 'primary', text: 'Call 619-289-9205', href: 'tel:+16192899205' }]}
+  />
+</Layout>
+
+<style>
+  /* Same backdrop as the homepage hero (src/pages/index.astro). */
+  .cyber-grid {
+    opacity: 0.7;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
+  }
+
+  .cyber-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, var(--aw-color-primary), var(--aw-color-secondary));
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' fill='none' stroke='black'%3E%3Cpath d='M0 .5h128M.5 0v128M0 0l128 128M128 0L0 128'/%3E%3Ccircle cx='0' cy='0' r='2.5' fill='black'/%3E%3Ccircle cx='128' cy='0' r='2.5' fill='black'/%3E%3Ccircle cx='0' cy='128' r='2.5' fill='black'/%3E%3Ccircle cx='128' cy='128' r='2.5' fill='black'/%3E%3C/svg%3E");
+    mask-size: 128px 128px;
+    mask-position: center;
+  }
+</style>

@@ -21,6 +21,7 @@ export const headerData = {
     { text: 'Pricing', href: getPermalink('pricing') },
     { text: 'Service Area', href: getPermalink('service-area') },
     { text: 'About', href: getPermalink('about') },
+    { text: 'Support', href: getPermalink('support') },
     { text: 'Contact', href: getPermalink('contact') },
   ],
   actions: [
@@ -57,6 +58,7 @@ export const footerData = {
         { text: 'About', href: getPermalink('about') },
         { text: 'Pricing', href: getPermalink('pricing') },
         { text: 'Service Area', href: getPermalink('service-area') },
+        { text: 'Support', href: getPermalink('support') },
         { text: 'Contact', href: getPermalink('contact') },
         { text: 'Privacy Policy', href: getPermalink('privacy') },
         { text: 'Terms of Service', href: getPermalink('terms') },
