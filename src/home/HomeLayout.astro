@@ -33,11 +33,14 @@ const { language, textDirection } = I18N;
     <SiteHead {metadata} />
     <script is:inline>
       document.documentElement.classList.add('js');
-      // If a script file does not arrive, fall back to the no-JavaScript page.
+      // If one of this page's own script files does not arrive, fall back to the no-JavaScript page.
+      // A script from another site (Turnstile, loaded later) failing must not take the page down with it.
       addEventListener(
         'error',
         (event) => {
-          if (event.target.tagName === 'SCRIPT') document.documentElement.classList.remove('js');
+          const script = event.target;
+          if (script.tagName === 'SCRIPT' && script.src && new URL(script.src).origin === location.origin)
+            document.documentElement.classList.remove('js');
         },
         true
       );
