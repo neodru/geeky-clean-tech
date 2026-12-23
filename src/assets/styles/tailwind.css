@@ -1,7 +1,11 @@
 @import 'tailwindcss';
 
-/* src/home has its own stylesheet (src/home/home.css). Keep its classes out of this one. */
+/*
+ * src/home has its own stylesheet (src/home/home.css). Keep its classes out of this one.
+ * tests/home is excluded too: its comments and strings ("focus ring", "collapse") would otherwise be read as class names.
+ */
 @source not "../../home";
+@source not "../../../tests/home";
 
 @plugin "@tailwindcss/typography";
 
