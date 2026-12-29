@@ -1,0 +1,60 @@
+---
+// The search and social head shared by every layout: title, description,
+// canonical, Open Graph and Twitter tags, JSON-LD, site verification and
+// analytics. Layout.astro (all pages but the homepage) and
+// src/home/HomeLayout.astro (the homepage) both render it, so the two can't drift apart.
+import { SITE } from 'astrowind:config';
+
+import Analytics from '~/components/common/Analytics.astro';
+import Metadata from '~/components/common/Metadata.astro';
+import SiteVerification from '~/components/common/SiteVerification.astro';
+
+import type { MetaData as MetaDataType } from '~/types';
+
+export interface Props {
+  metadata?: MetaDataType;
+}
+
+const { metadata = {} } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE.site).toString();
+
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['LocalBusiness', 'ProfessionalService'],
+      '@id': `${canonical}#business`,
+      name: 'Geeky Clean Technology',
+      url: SITE.site,
+      telephone: '+1-619-289-9205',
+      email: 'support@geekycleantechnology.com',
+      priceRange: '$$',
+      areaServed: {
+        '@type': 'City',
+        name: 'San Diego',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'San Diego',
+          addressRegion: 'CA',
+          addressCountry: 'US',
+        },
+      },
+      serviceType: ['IT Support', 'Computer Repair', 'Cybersecurity', 'Network Support', 'Data Recovery'],
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${canonical}#organization`,
+      name: 'Geeky Clean Technology',
+      url: SITE.site,
+      logo: new URL('/_astro/favicon.vp_fBu0c.svg', SITE.site).toString(),
+      sameAs: [],
+    },
+  ],
+});
+---
+
+<Metadata {...metadata} />
+<script type="application/ld+json" set:html={structuredData} is:inline />
+<SiteVerification />
+<Analytics />

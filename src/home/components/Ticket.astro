@@ -1,0 +1,132 @@
+---
+import { assertProductionTurnstileSiteKey } from '~/utils/turnstile';
+import { audiences, defaultEndpoint } from '../data/contact';
+import { email, phone } from '../data/site';
+import { sendText, ticketText } from '../data/ticket';
+import { emptyTicket, ticketLines } from '../lib/ticket';
+
+// The same settings the contact page uses: submissions go to functions/api/contact.ts, and the
+// Turnstile bot check renders only when a site key is configured at build time.
+const endpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT || defaultEndpoint;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+assertProductionTurnstileSiteKey(
+  turnstileSiteKey,
+  process.env.WORKERS_CI_BRANCH ?? process.env.CF_PAGES_BRANCH,
+  import.meta.env.PROD
+);
+---
+
+<section
+  class="band"
+  id="ticket"
+  style="background: linear-gradient(var(--color-dusk), var(--color-dusk-blue) 75%, var(--color-sunset) 130%)"
+>
+  <div class="wrap">
+    <h2>{sendText.heading}</h2>
+    <p class="lead text-hero-ink!">{sendText.lead}</p>
+    <div class="mt-[34px] grid grid-cols-2 items-start max-stack:grid-cols-1" style="gap: clamp(28px, 4vw, 56px)">
+      <form
+        id="fm"
+        class="needs-js *:[label]:mb-4 *:[label]:block *:[label]:font-semibold"
+        action={endpoint}
+        method="POST"
+        data-endpoint={endpoint}
+      >
+        <div id="ci"><p>{ticketText.empty}</p></div>
+        <label for="fn"
+          >{sendText.name}<input
+            id="fn"
+            class="field"
+            name="name"
+            autocomplete="name"
+            maxlength="200"
+            required
+            disabled
+          /></label
+        >
+        <label for="fe"
+          >{sendText.email}<input
+            id="fe"
+            class="field"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+            disabled
+          /></label
+        >
+        <label for="fp"
+          >{sendText.phone}<input
+            id="fp"
+            class="field"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            maxlength="40"
+            disabled
+          /></label
+        >
+        <label for="fa"
+          >{sendText.audience}<select id="fa" class="field" name="audience" disabled>
+            {
+              audiences.map((choice, i) => (
+                <option value={choice} selected={i === 0}>
+                  {choice}
+                </option>
+              ))
+            }
+          </select></label
+        >
+        <label for="fo"
+          >{sendText.details}<textarea
+            id="fo"
+            class="field"
+            name="note"
+            rows="4"
+            placeholder={sendText.detailsHint}
+            disabled></textarea></label
+        >
+        <!-- Honeypot: hidden from people, filled in by bots. -->
+        <div class="hidden" aria-hidden="true">
+          <label for="fh">Leave this field empty</label>
+          <input type="text" id="fh" name="_gotcha" tabindex="-1" autocomplete="off" />
+        </div>
+        <p class="text-[14px] text-hero-ink" data-secondary>Please leave out passwords and card numbers.</p>
+        {turnstileSiteKey && <div class="mt-4" data-turnstile data-sitekey={turnstileSiteKey} />}
+        <p id="fl" class="mt-4 text-status-ink" role="status"></p>
+        <button type="submit" class="btn mt-4" id="ts" disabled>{sendText.send}</button>
+        <div id="fs" role="status" aria-live="polite" class="mt-4 wrap-anywhere"></div>
+      </form>
+      <div>
+        <div class="no-js mb-[22px] text-status-ink">
+          <p>{sendText.noJs}</p>
+          <p class="mt-3.5 flex flex-wrap items-center gap-x-4">
+            <a class="btn" href="/contact">{sendText.noJsLink}</a>
+            <span>
+              or call
+              <a class="inline-flex min-h-11 items-center underline" href={phone.href}>{phone.label}</a>
+            </span>
+          </p>
+        </div>
+        <div class="slip">
+          <h3>Service request</h3>
+          <div
+            id="tx"
+            data-secondary
+            class="mt-3.5 min-h-[200px] font-data text-[14px] leading-[1.65] font-medium whitespace-pre-wrap wrap-anywhere"
+          >
+            {ticketLines(emptyTicket)}
+          </div>
+        </div>
+        <div class="mt-[22px] flex flex-wrap gap-3">
+          <a class="btn btn-outline" id="te" href={`mailto:${email}`}>Open in my email</a>
+          <button type="button" class="btn btn-outline needs-js" id="tc" disabled>Copy ticket</button>
+        </div>
+        <p class="mt-4 text-status-ink wrap-anywhere" id="tm" aria-live="polite">
+          {sendText.backup(email, phone.label)}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

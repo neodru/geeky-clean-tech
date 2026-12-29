@@ -1,0 +1,484 @@
+/*
+ * Homepage stylesheet. Imported only by HomeLayout.astro, so no other page receives it.
+ *
+ * Tailwind scans the whole project by default. This sheet turns that off and
+ * scans src/home only; src/assets/styles/tailwind.css (every other page) has the
+ * matching "@source not" for src/home. Neither design sees the other's classes.
+ */
+@import 'tailwindcss' source(none);
+@source "./";
+
+@theme {
+  --color-ground: #070c18;
+  --color-panel: #0f182b;
+  --color-line: #26344f;
+  --color-ink: #f3f6fb;
+  --color-mute: #a9b6cc;
+  --color-cyan: #22d3ee;
+  --color-lamp: #ffc98a;
+  --color-fault: #ff6b6b;
+  --color-deep: #06222c;
+
+  /* header and controls */
+  --color-bar: #070c18f2;
+  --color-well: #0a1120;
+  --color-edge: #435473;
+  --color-outline: #5b6d8e;
+  --color-field: #6b82ad;
+  /* hero, house and ticket */
+  --color-console: #070c18f0;
+  --color-console-edge: #3b5078;
+  --color-console-ink: #cbd6ea;
+  --color-hero-ink: #d5def0;
+  --color-status-ink: #e4ebf8;
+  --color-dusk: #10224a;
+  --color-dusk-blue: #26508a;
+  --color-sunset: #e58f6a;
+  --color-tag: #070c18e0;
+  --color-fault-ink: #2b0508;
+  --color-footer: #05080f;
+  /* scam test */
+  --color-cyan-ink: #0a3a49;
+  --color-cyan-shadow: #0891a8;
+  --color-switch: #0891b2;
+  --color-switch-off: #33415f;
+  --color-paper: #ffffff;
+  --color-mail-ink: #1a2433;
+  --color-mail-rule: #d8dfe9;
+  --color-mail-chip: #edf2f8;
+  --color-mail-chip-hover: #dbe6f2;
+  --color-mail-hit: #ffd3d3;
+  --color-mail-hit-rule: #d92c3a;
+  --color-mail-fine: #d8f3ea;
+  --color-mail-link: #1f5fd0;
+  --color-mail-link-hover: #184ca8;
+  --color-slip-ink: #16202f;
+  /* pricing */
+  --color-lamp-ink: #2a1a08;
+  --color-lamp-mute: #5a3c17;
+  --color-lamp-pale: #fff3e2;
+  --color-lamp-edge: #8a6230;
+  --color-lamp-bar: #b4702a;
+  --color-chip-ink: #33200a;
+
+  /* The --font-* variables on the right come from the Astro Fonts API (astro.config.ts, <Font> in HomeLayout). */
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-data: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --radius-gct: 6px;
+
+  /* The reference's max-width breakpoints, plus one pixel: use as max-phone:, max-two:, and so on.
+     nav is wider than the reference's, so that our larger header controls stay on one row. */
+  --breakpoint-*: initial;
+  --breakpoint-phone: 561px;
+  --breakpoint-two: 761px;
+  --breakpoint-stack: 821px;
+  --breakpoint-nav: 1041px;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  * {
+    min-width: 0;
+  }
+  html {
+    scroll-padding-top: 76px;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ground text-ink font-body text-base leading-[1.6];
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold leading-[1.08] tracking-[-0.02em] text-balance;
+  }
+  h2 {
+    font-size: clamp(32px, 4.4vw, 50px);
+  }
+  h3 {
+    @apply text-[21px] tracking-[-0.01em];
+  }
+  p {
+    max-width: 62ch;
+  }
+  button:enabled,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-lamp);
+    outline-offset: 3px;
+  }
+  /* The lamp ring cannot be seen on these two light bands. */
+  #scam :focus-visible {
+    outline-color: var(--color-deep);
+  }
+  #pricing :focus-visible {
+    outline-color: var(--color-lamp-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .band {
+    padding: clamp(56px, 7vw, 104px) max(5vw, 16px);
+  }
+  .wrap {
+    @apply mx-auto max-w-[1240px];
+  }
+  .lead {
+    @apply mt-3.5 text-[18px] text-mute;
+  }
+  .num {
+    @apply font-data font-bold tracking-[-0.04em];
+  }
+  /* One line that fits its column: a digit is 0.6em wide, less the tracking. --chars is the price's length. */
+  #pt2 {
+    font-size: min(clamp(76px, 12vw, 150px), 100cqi / (var(--chars) * 0.57));
+    white-space: nowrap;
+  }
+  body[data-mode='business'] .gridlines {
+    background-image:
+      linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* buttons */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded-gct border border-cyan bg-cyan px-5 py-2.5 text-center font-semibold text-deep no-underline transition-transform duration-150;
+  }
+  .btn:hover:enabled,
+  a.btn:hover {
+    @apply -translate-y-0.5;
+  }
+  .btn[aria-disabled='true'] {
+    @apply cursor-wait opacity-70;
+  }
+  .btn-outline {
+    @apply border-outline bg-transparent text-ink;
+  }
+  .btn-dark {
+    @apply border-deep bg-deep text-paper;
+  }
+  .add[aria-pressed='true'] {
+    @apply border-lamp bg-lamp text-chip-ink;
+  }
+  .seg {
+    @apply inline-flex rounded-gct border border-edge bg-well p-[3px];
+  }
+  .seg button {
+    @apply min-h-11 min-w-11 rounded px-[13px] py-1 text-[15px] font-semibold text-mute;
+  }
+  .seg button[aria-pressed='true'] {
+    @apply bg-ink text-well;
+  }
+  .logo {
+    @apply inline-flex min-h-11 items-center gap-[9px] font-display text-[18px] leading-[1.1] font-bold no-underline;
+  }
+
+  /* hero: ticket console and house */
+  #con {
+    @apply mt-[26px] min-h-[208px] rounded-lg border border-console-edge bg-console p-[18px];
+  }
+  /* An h2 so the page's headings stay in order after the h1; it is drawn at the size of a card title. */
+  #con h2 {
+    @apply mb-1.5 text-[21px] tracking-[-0.01em];
+  }
+  #con p {
+    @apply text-console-ink;
+  }
+  #con .btn {
+    @apply mt-3.5 min-h-11;
+  }
+  .st {
+    @apply mb-3 flex justify-between gap-3 font-data text-[14px] leading-[1.4] font-medium text-mute;
+  }
+  #pips {
+    @apply flex gap-[5px];
+  }
+  #pips i {
+    @apply h-2 w-[18px] rounded-xs bg-fault transition-colors duration-400;
+  }
+  #pips i.y {
+    @apply bg-cyan;
+  }
+  .rm {
+    @apply absolute h-[28.57%] w-[28.42%] rounded-[3px];
+  }
+  .rm:hover:enabled,
+  .rm.sel {
+    box-shadow: inset 0 0 0 3px var(--color-cyan);
+  }
+  .rm span {
+    @apply absolute top-[5px] left-[5px] rounded bg-tag px-[7px] py-0.5 text-[14px] leading-normal font-semibold max-phone:text-[13px];
+  }
+  .rm b {
+    @apply absolute right-2 bottom-[14%] h-[26px] w-[26px] rounded-full bg-fault text-center font-display text-[17px] leading-[26px] font-bold text-fault-ink;
+    animation: pulse-fault 1.8s infinite;
+  }
+  .rm.ok b {
+    @apply bg-cyan text-deep;
+    animation: none;
+  }
+
+  /* services */
+  #sv details {
+    @apply border-t border-line;
+  }
+  #sv details[open] {
+    @apply border-cyan;
+  }
+  #sv summary {
+    @apply relative list-none py-5 pr-10;
+  }
+  #sv summary::-webkit-details-marker {
+    display: none;
+  }
+  #sv summary::after {
+    content: '+';
+    @apply absolute top-[15px] right-1.5 font-display text-[28px] leading-none font-medium text-cyan;
+  }
+  #sv [open] summary::after {
+    content: '\2212';
+  }
+  #sv h3 {
+    font-size: clamp(22px, 2.3vw, 28px);
+  }
+  #sv summary p {
+    @apply mt-[5px] text-mute;
+  }
+  #sv ul {
+    @apply mb-4 list-disc pl-5;
+  }
+  #sv li {
+    @apply my-[5px];
+  }
+
+  /* scam test: the practice email */
+  .mail button {
+    @apply min-h-11 min-w-11 rounded bg-mail-chip px-2 py-[5px] text-left text-base leading-[1.45] text-mail-ink wrap-anywhere;
+  }
+  /* Order matters: hover must not outrank the colors a tapped line turns. */
+  .mail button:hover:where(:enabled) {
+    @apply bg-mail-chip-hover;
+  }
+  .mail button.fake {
+    @apply justify-self-start bg-mail-link px-[18px] py-[11px] font-semibold text-paper;
+  }
+  .mail button.fake:where(:hover:enabled) {
+    @apply bg-mail-link-hover;
+  }
+  .mail button.hit {
+    @apply bg-mail-hit;
+    box-shadow: inset 0 -3px var(--color-mail-hit-rule);
+  }
+  .mail button.fine {
+    @apply bg-mail-fine;
+  }
+  .mail button.fake.hit {
+    @apply text-mail-ink;
+  }
+
+  /* checkup */
+  #cq label {
+    @apply flex min-h-[58px] cursor-pointer items-center gap-4 border-t border-line py-2.5;
+  }
+  #cq input {
+    @apply relative h-[30px] w-[52px] flex-none cursor-pointer appearance-none rounded-[15px] bg-switch-off transition-colors duration-200;
+  }
+  #cq input::after {
+    content: '';
+    @apply absolute top-1 left-1 h-[22px] w-[22px] rounded-full bg-paper;
+    transition: left 0.2s;
+  }
+  #cq input:checked {
+    @apply bg-switch;
+  }
+  #cq input:checked::after {
+    left: 26px;
+  }
+
+  /* pricing */
+  #pricing .seg {
+    @apply flex-wrap border-lamp-edge bg-lamp-pale;
+  }
+  #pricing .seg button {
+    @apply text-lamp-mute;
+  }
+  #pricing .seg button[aria-pressed='true'] {
+    @apply bg-lamp-ink text-paper;
+  }
+  #pricing .add[aria-pressed='true'] {
+    @apply border-lamp-ink bg-paper text-lamp-ink;
+  }
+  #hr {
+    @apply my-1 h-11 w-full;
+    accent-color: var(--color-lamp-ink);
+  }
+  .sp i {
+    @apply rounded-[3px] bg-lamp-ink;
+    transition: flex-grow 0.3s;
+  }
+  .sp i + i {
+    @apply bg-lamp-bar;
+  }
+
+  /* ticket */
+  #ci {
+    @apply mb-[22px] flex flex-wrap gap-2;
+  }
+  #ci button {
+    @apply min-h-11 rounded-gct bg-lamp px-[13px] py-1.5 text-left text-[15px] font-semibold text-chip-ink;
+  }
+  #ci p {
+    @apply text-hero-ink;
+  }
+  .field {
+    @apply mt-1.5 block min-h-12 w-full rounded-gct border border-field bg-ground px-3.5 py-3;
+  }
+  /* send result: success and error, shown under the Send button */
+  #fs {
+    @apply rounded-gct border border-edge bg-console px-4 py-3 text-status-ink;
+  }
+  /* Always in the page so a screen reader announces its text; with nothing in it, it takes no room. */
+  #fs:empty,
+  #fl:empty {
+    @apply m-0 border-0 p-0;
+  }
+  #fs[data-kind='success'] {
+    @apply border-cyan;
+  }
+  #fs[data-kind='error'] {
+    @apply border-fault;
+  }
+  #fs a,
+  #fl {
+    @apply underline;
+  }
+  #fl {
+    @apply rounded-gct border border-fault bg-console px-4 py-3;
+  }
+  .slip {
+    @apply rounded-t-lg bg-paper px-6 pt-[26px] pb-10 text-slip-ink;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 14px),
+      95% 100%,
+      90% calc(100% - 14px),
+      85% 100%,
+      80% calc(100% - 14px),
+      75% 100%,
+      70% calc(100% - 14px),
+      65% 100%,
+      60% calc(100% - 14px),
+      55% 100%,
+      50% calc(100% - 14px),
+      45% 100%,
+      40% calc(100% - 14px),
+      35% 100%,
+      30% calc(100% - 14px),
+      25% 100%,
+      20% calc(100% - 14px),
+      15% 100%,
+      10% calc(100% - 14px),
+      5% 100%,
+      0 calc(100% - 14px)
+    );
+  }
+
+  /* navigation: collapsed under 1041px when scripts run, a wrapped row when they do not */
+  #nav {
+    @apply flex gap-5;
+  }
+  @media (width < 1041px) {
+    #nav {
+      @apply order-last flex w-full flex-wrap gap-x-5;
+    }
+    .js #nav {
+      @apply absolute inset-x-0 top-full hidden flex-col flex-nowrap gap-0 border-b border-line bg-well pt-2 pb-4;
+      padding-inline: max(5vw, 16px);
+    }
+    .js #nav.open {
+      @apply flex;
+    }
+  }
+}
+
+@layer utilities {
+  /* Controls that only work with JavaScript, and text that only makes sense without it. */
+  html:not(.js) .needs-js {
+    display: none !important;
+  }
+  /* The unwrapped menu makes the header too tall to stay pinned. */
+  @media (width < 1041px) {
+    html:not(.js) header {
+      position: static;
+    }
+  }
+  .js .no-js {
+    display: none !important;
+  }
+}
+
+/* ---- house and sky artwork (drawn by src/scripts/scene.ts) ---- */
+.wall,
+.scr,
+.glow,
+.pane {
+  transition:
+    fill 0.7s,
+    opacity 0.7s;
+}
+.wall {
+  fill: #14203a;
+}
+.on .wall {
+  fill: #d99a5e;
+}
+.scr {
+  fill: #ff6b6b;
+}
+.on .scr {
+  fill: #22d3ee;
+}
+.glow {
+  fill: #ffe9b8;
+  opacity: 0;
+}
+.on .glow {
+  opacity: 0.42;
+}
+[data-mode='business'] .on .wall {
+  fill: #5fa3b5;
+}
+.pane {
+  fill: #1c2f57;
+}
+.pane.lit {
+  fill: #ffd79a;
+}
+@keyframes pulse-fault {
+  50% {
+    box-shadow: 0 0 0 9px #ff6b6b40;
+  }
+}
+@media (width < 821px) {
+  .moon {
+    display: none;
+  }
+}

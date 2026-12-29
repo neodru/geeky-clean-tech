@@ -1,0 +1,18 @@
+---
+// Veteran-owned, Certified Ethical Hacker and the 30-day warranty are confirmed by Dru.
+const facts = [
+  'Veteran-owned',
+  'Certified Ethical Hacker',
+  'NDAs available',
+  '30-day warranty on repairs and supplied parts',
+];
+---
+
+<div class="bg-cyan text-deep">
+  <ul
+    class="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-x-[34px] gap-y-2 py-[18px] font-display text-[17px] leading-[1.4] font-bold"
+    style="padding-inline: max(5vw, 16px)"
+  >
+    {facts.map((fact) => <li>{fact}</li>)}
+  </ul>
+</div>

@@ -1,0 +1,73 @@
+---
+import { heroLead, phone } from '../data/site';
+import { houseText, rooms } from '../data/rooms';
+import { house, roomPosition, sky } from '../scripts/scene';
+
+const home = rooms.home;
+---
+
+<section
+  id="top"
+  class="relative isolate overflow-hidden"
+  style="background: linear-gradient(var(--color-ground), var(--color-dusk) 48%, var(--color-dusk-blue) 78%, var(--color-sunset) 100%)"
+>
+  <svg
+    id="sky"
+    class="absolute inset-0 -z-10 h-full w-full"
+    viewBox="0 0 1400 760"
+    preserveAspectRatio="xMidYMax slice"
+    aria-hidden="true"
+    set:html={sky()}
+  />
+  <div
+    class="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-end max-stack:grid-cols-1"
+    style="gap: clamp(20px, 3vw, 48px); padding: clamp(28px, 4vw, 56px) max(4vw, 16px) 0"
+  >
+    <div class="self-center pb-12 max-stack:contents">
+      <div>
+        <h1 style="font-size: clamp(36px, 4.6vw, 60px)">San Diego IT support that comes to you</h1>
+        <p class="lead text-hero-ink!" id="hl">{heroLead.home}</p>
+        <div class="mt-[22px] flex flex-wrap gap-3">
+          <a class="btn" href="#ticket">Schedule IT support</a>
+          <a class="btn btn-outline" href={phone.href}>Call {phone.label}</a>
+        </div>
+      </div>
+      <div id="con" aria-live="polite" class="max-stack:order-2 max-stack:mt-0! max-stack:mb-7">
+        <div class="st">
+          <span>{houseText.count(0, home.length)}</span><span id="pips">{home.map(() => <i />)}</span>
+        </div>
+        <h2>{houseText.wrong(houseText.place.home)}</h2>
+        <p><span class="needs-js">{houseText.tap}</span> {houseText.city}</p>
+      </div>
+    </div>
+    <div class="house relative max-stack:order-1 max-stack:-mx-1.5" id="house">
+      <svg
+        class="block h-auto w-full"
+        viewBox="0 0 760 560"
+        role="img"
+        aria-label={houseText.drawing(houseText.place.home)}
+        set:html={house('home')}
+      />
+      {
+        home.map((room, i) => {
+          const { x, y } = roomPosition(i);
+          return (
+            <button
+              type="button"
+              class="rm"
+              data-i={i}
+              style={`left:${x / 7.6}%;top:${y / 5.6}%`}
+              aria-label={houseText.brokenLabel(room.name, room.title)}
+              disabled
+            >
+              <>
+                <span>{room.name}</span>
+                <b aria-hidden="true">!</b>
+              </>
+            </button>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

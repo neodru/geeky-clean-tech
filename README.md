@@ -22,6 +22,7 @@ npm run dev        # http://localhost:4321
 | `npm run check:worker`   | Bundle the Worker without deploying (run `npm run build` first; runs in CI)          |
 | `npm run check`          | `astro check` + ESLint + Prettier (runs in CI)                                       |
 | `npm run fix`            | Auto-fix ESLint and Prettier issues                                                  |
+| `npm run test:home`      | Homepage tests at 375, 768 and 1280px, plus the ticket and navigation (runs in CI)   |
 
 ## Where things live
 
@@ -35,6 +36,7 @@ npm run dev        # http://localhost:4321
 | `scripts/sync-catalog.mjs`             | Pulls the Notion Service Catalog into `catalog.json`                              |
 | `src/utils/serviceSearch.ts`           | "Find a service" search on `/pricing` (synonyms, typos, ranking)                  |
 | `src/pages/*.astro`                    | Standalone pages: home, about, contact, services, service area, monthly concierge |
+| `src/home/`                            | The homepage's own design: layout, `home.css`, components, data and scripts       |
 | `src/pages/privacy.md`, `terms.md`     | Legal pages                                                                       |
 | `src/data/post/`                       | Blog posts (Markdown/MDX). The blog is disabled until the first post is added     |
 | `functions/api/contact.ts`             | Contact form handler (→ Notion)                                                   |
@@ -106,7 +108,7 @@ can open an update PR, then manually run **Sync catalog from Notion**.
 
 ## Deployment
 
-Cloudflare Workers Builds builds `main` with `npm run build` and deploys with `npx wrangler deploy`; other branches get a preview with `npx wrangler preview`. `wrangler.jsonc` serves `dist/` as static assets and runs `worker/index.ts` for `/api/*` only. GitHub Actions (`.github/workflows/actions.yaml`) runs `npm run check`, a build, a Worker bundle check, and the booking tests on each PR.
+Cloudflare Workers Builds builds `main` with `npm run build` and deploys with `npx wrangler deploy`; other branches get a preview with `npx wrangler preview`. `wrangler.jsonc` serves `dist/` as static assets and runs `worker/index.ts` for `/api/*` only. GitHub Actions (`.github/workflows/actions.yaml`) runs `npm run check`, a build, a Worker bundle check, the booking tests, and the homepage tests on each PR.
 
 The production `workers.dev` URL is off (`workers_dev: false`), so production is reachable only on the custom domain and every `*.workers.dev` hostname is a preview.
 
@@ -195,3 +197,15 @@ Open a report with `npx playwright show-report playwright-report/local` or
 screenshots and Playwright traces in `test-results/`; traces include request data.
 Integration traces are disabled to avoid retaining Notion authorization headers;
 failure screenshots remain available. Reports and results are ignored by Git.
+
+## Homepage
+
+`/` is a separate design from every other page. `src/pages/index.astro` only assembles it; everything else is in `src/home/`:
+
+- `HomeLayout.astro` and `home.css` replace `Layout.astro` and `tailwind.css` for this one page. The homepage CSS scans only `src/home`, and `src/assets/styles/tailwind.css` has `@source not "../../home"`, so neither design sees the other's classes. Never import `tailwind.css` or `CustomStyles.astro` from `src/home`, or `home.css` from anywhere else.
+- The search and social head (title, canonical, Open Graph, JSON-LD, site verification) is `src/components/common/SiteHead.astro`, shared by both layouts. Change it there.
+- There is no `<ClientRouter />` on `/`. The other pages have one; it falls back to a full page load when it navigates to `/`, which is what the homepage's scripts need. Don't add the router to the homepage.
+- JetBrains Mono is declared in `astro.config.ts` and loaded only by `HomeLayout.astro`. The drawing and palette colors in `src/home` are hard-coded on purpose; the token rule applies to the rest of the site.
+- The ticket posts to `/api/contact` (`functions/api/contact.ts`) using the same Turnstile setup and honeypot as `/contact`. `src/home/data/contact.ts` maps each ticket service to a value in `src/data/contactServices.ts`; `tests/home/handler.spec.ts` fails if the two drift apart.
+
+Run `npm run test:home` (needs `npx playwright install --with-deps chromium` once). It builds the site, serves it on port 4322 and mocks `/api/contact` and Turnstile, so it never writes a lead.

@@ -1,0 +1,53 @@
+---
+const questions = [
+  {
+    question: 'Can I drop my computer off?',
+    answer:
+      "We're fully mobile, so there's no counter to visit. We come to you, or pick the machine up and return it when it's fixed.",
+  },
+  {
+    question: 'Is remote support safe?',
+    answer:
+      "You start the session, you can watch every step, and you can end it at any time. If someone phones you out of the blue and asks to connect, hang up. That isn't us.",
+  },
+  {
+    question: "I think I've been scammed. What do I do first?",
+    answer:
+      'Disconnect the device from the internet. Call your bank using the number on your card. Then change your email password from a different device, and call us.',
+  },
+  {
+    question: 'What does the diagnosis cost?',
+    answer:
+      'For businesses, the $175 first hour includes the diagnosis and is billed whether or not you go ahead with more work. For homes, there is an $80 diagnostic instead, and we waive it with every repair.',
+  },
+  { question: 'Will you sign an NDA?', answer: 'Yes. NDAs are available for private and corporate clients.' },
+  // The next three are the live homepage's FAQs, word for word.
+  {
+    question: 'Do you serve clients nationally?',
+    answer:
+      'Yes! While our on-location concierge services are based in specific regions, our remote support and fractional CTO strategies are available to clients nationwide.',
+  },
+  {
+    question: 'What exactly is a Fractional CTO?',
+    answer:
+      'A Fractional CTO provides your business with the strategic oversight, tech roadmapping, and leadership of a Chief Technology Officer, but on a part-time or project basis, saving you the cost of a full-time executive salary.',
+  },
+  {
+    question: 'Can you help with digital transformation and AI?',
+    answer:
+      'Yes. We specialize in bringing small businesses into the modern era by automating workflows, integrating AI tools, and optimizing cloud architectures to improve your bottom line.',
+  },
+];
+---
+
+<div class="mt-16 max-w-[860px]">
+  <h2 class="mb-[22px]">Before you call</h2>
+  {
+    questions.map((q) => (
+      <details class="border-t border-line">
+        <summary class="py-[18px] font-display text-[19px] leading-[1.3] font-bold">{q.question}</summary>
+        <p class="pb-5 text-mute">{q.answer}</p>
+      </details>
+    ))
+  }
+</div>

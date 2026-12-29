@@ -1,0 +1,39 @@
+---
+import { addLabel, servicesFor, servicesLead } from '../data/services';
+---
+
+<section class="band gridlines" id="services">
+  <div class="wrap">
+    <h2>Ten ways we can help</h2>
+    <p class="lead" id="svl">{servicesLead.home}</p>
+    <div id="sv" class="mt-9 grid grid-cols-2 items-start gap-x-12 max-two:grid-cols-1">
+      {
+        servicesFor('home').map((s, i) => (
+          <details data-k={s.key} open={i < 2}>
+            <summary>
+              <>
+                <h3>{s.name}</h3>
+                <p>{s.summary}</p>
+              </>
+            </summary>
+            <div class="pb-[26px]">
+              <ul>
+                {s.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" class="btn add needs-js" data-add={s.key} aria-pressed="false" disabled>
+                  {addLabel(s.key)}
+                </button>
+                <a class="btn btn-outline" href={s.href}>
+                  Read about {s.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}
+                </a>
+              </div>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
