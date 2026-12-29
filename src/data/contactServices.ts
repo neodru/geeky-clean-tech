@@ -30,6 +30,8 @@ const SERVICES: ContactServiceOption[] = [
   { value: 'Remote Support', slug: 'remote-support' },
   // Linked from src/pages/web-design.astro.
   { value: 'Web Design & Management', slug: 'web-design' },
+  // Linked from src/pages/website-care.astro.
+  { value: 'Website Care Plan', slug: 'website-care' },
   // Tiers linked from src/pages/monthly-technology-concierge.astro.
   { value: 'Monthly Technology Concierge', slug: 'monthly-concierge', plans: ['essential', 'executive', 'premier'] },
 ];

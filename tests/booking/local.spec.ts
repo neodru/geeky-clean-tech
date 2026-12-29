@@ -110,6 +110,33 @@ test('changing package to service clears stale plan', async ({ page }) => {
   await expect(page.locator('[data-plan-field]')).toHaveValue('');
 });
 
+test('website care buttons open the contact form with the plan preselected', async ({ page }) => {
+  await page.goto('/website-care');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  const starts = page.getByRole('main').getByRole('link', { name: 'Get started', exact: true });
+  expect(await starts.count()).toBeGreaterThan(1);
+  for (const href of await starts.evaluateAll((links) => links.map((link) => link.getAttribute('href')))) {
+    expect(href).toBe('/contact?service=website-care');
+  }
+  await expect(page.getByRole('main').getByRole('link', { name: 'Website Care Terms of Service' })).toHaveAttribute(
+    'href',
+    '/website-care-terms'
+  );
+  await starts.first().click();
+  await expect(page).toHaveURL(/\/contact\/?\?service=website-care/);
+  await expect(page.getByLabel('Service needed')).toHaveValue('Website Care Plan');
+});
+
+test('website care terms page loads and links back to the plan', async ({ page }) => {
+  await page.goto('/website-care-terms');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Website Care Plan Terms of Service');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(13);
+  await expect(page.getByRole('main').getByRole('link', { name: 'Website Care Plan', exact: true })).toHaveAttribute(
+    'href',
+    '/website-care'
+  );
+});
+
 test('web design quote buttons open the contact form with the service preselected', async ({ page }) => {
   await page.goto('/web-design');
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);

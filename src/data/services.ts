@@ -258,6 +258,14 @@ export const services: Service[] = [
           'We can implement security controls and documentation that support common frameworks, and we coordinate with specialized compliance auditors when needed.',
       },
     ],
+    // DRAFT: needs Dru's approval.
+    crossSell: {
+      eyebrow: 'WEBSITE CARE',
+      heading: 'Need someone to look after your website too?',
+      body: 'Website Care covers hosting, security, backups, monthly maintenance and 30 minutes of tech and digital support for the website we build you, for $150 per website, per month.',
+      ctaText: 'View Website Care',
+      ctaHref: '/website-care',
+    },
     ctaText: 'Book a Business Consultation',
     ctaHref: 'mailto:support@geekycleantechnology.com',
   },
