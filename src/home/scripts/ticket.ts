@@ -198,8 +198,10 @@ function sent(before: ReturnType<typeof getState>) {
       patch[key] = '';
     }
   }
-  if (JSON.stringify(now.cart) === JSON.stringify(before.cart))
-    Object.assign(patch, { cart: [], gaps: false, est: false });
+  // Services, gaps and the estimate are separate choices, so each is judged on its own.
+  patch.cart = now.cart.filter((key) => !before.cart.includes(key));
+  if (JSON.stringify(ticketGaps(now)) === JSON.stringify(ticketGaps(before))) patch.gaps = false;
+  if (before.est && now.rate === before.rate && now.hrs === before.hrs) patch.est = false;
   update(patch);
   say('success', sendText.sent);
 }

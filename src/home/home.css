@@ -410,7 +410,9 @@
       @apply order-last flex w-full flex-wrap gap-x-5;
     }
     .js #nav {
-      @apply absolute inset-x-0 top-full hidden flex-col flex-nowrap gap-0 border-b border-line bg-well pt-2 pb-4;
+      @apply absolute inset-x-0 top-full hidden flex-col flex-nowrap gap-0 overflow-y-auto overscroll-contain border-b border-line bg-well pt-2 pb-4;
+      /* The header is pinned, so a menu taller than the screen has to scroll by itself. 100% is the header's height. */
+      max-height: calc(100dvh - 100%);
       padding-inline: max(5vw, 16px);
     }
     .js #nav.open {
