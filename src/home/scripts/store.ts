@@ -14,7 +14,7 @@ export interface State {
   /** Room shown in the panel. */
   sel: number | null;
   cart: ServiceKey[];
-  /** Positions of the checkup switches that are on. */
+  /** Checkup answers that are on, by checkId(). */
   chk: number[];
   /** Security gaps are on the ticket. */
   gaps: boolean;

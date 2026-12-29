@@ -52,13 +52,20 @@ const extra: Record<Mode, Check> = {
 
 export const checksFor = (mode: Mode): Check[] => [...shared, extra[mode]];
 
-/** Positions that start switched on, as an example. */
+/**
+ * The number an answer is stored under. The shared questions use their position; the last question is a
+ * different one in each mode, so each gets its own number and an answer to one never counts for the other.
+ */
+export const checkId = (mode: Mode, position: number): number =>
+  position === shared.length && mode === 'business' ? position + 1 : position;
+
+/** Answers (see checkId) that start switched on, as an example. */
 export const exampleChecked = [3, 5, 6];
 
 /** What is left to do, heaviest first, and the score out of 100. */
 export function scoreChecks(mode: Mode, checked: number[]) {
   const gaps = checksFor(mode)
-    .filter((_, i) => !checked.includes(i))
+    .filter((_, i) => !checked.includes(checkId(mode, i)))
     .sort((a, b) => b.weight - a.weight);
   return { gaps, score: 100 - gaps.reduce((sum, c) => sum + c.weight, 0) };
 }

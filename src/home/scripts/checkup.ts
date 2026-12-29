@@ -1,5 +1,5 @@
 // The security checkup: switches, score and the three gaps to fix first.
-import { checksFor, checkupText, scoreChecks } from '../data/checkup';
+import { checkId, checksFor, checkupText, scoreChecks } from '../data/checkup';
 import { $, $$, enable } from './dom';
 import { getState, subscribe, update } from './store';
 
@@ -10,7 +10,7 @@ function draw() {
   const { mode, chk, gaps: added } = getState();
   // Only the last question differs between home and business.
   checksFor(mode).forEach((check, i) => {
-    switches[i].checked = chk.includes(i);
+    switches[i].checked = chk.includes(checkId(mode, i));
     switches[i].nextElementSibling!.textContent = check.question;
   });
   const { gaps, score } = scoreChecks(mode, chk);
@@ -27,8 +27,9 @@ function draw() {
 
 switches.forEach((input, i) =>
   input.addEventListener('change', () => {
-    const { chk } = getState();
-    update({ chk: input.checked ? [...chk, i] : chk.filter((x) => x !== i) });
+    const { mode, chk } = getState();
+    const id = checkId(mode, i);
+    update({ chk: input.checked ? [...chk, id] : chk.filter((x) => x !== id) });
   })
 );
 add.addEventListener('click', () => update({ gaps: !getState().gaps }));
