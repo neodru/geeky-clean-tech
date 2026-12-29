@@ -258,7 +258,6 @@ export const services: Service[] = [
           'We can implement security controls and documentation that support common frameworks, and we coordinate with specialized compliance auditors when needed.',
       },
     ],
-    // DRAFT: needs Dru's approval.
     crossSell: {
       eyebrow: 'WEBSITE CARE',
       heading: 'Need someone to look after your website too?',
