@@ -127,6 +127,19 @@ test('website care buttons open the contact form with the plan preselected', asy
   await expect(page.getByLabel('Service needed')).toHaveValue('Website Care Plan');
 });
 
+test('the Services menu reaches its last link in a short desktop window', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The mobile menu is a different layout that already scrolls.');
+  await page.setViewportSize({ width: 900, height: 390 });
+  await page.goto('/about');
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  await nav.getByRole('button', { name: 'Services' }).hover();
+  const link = nav.getByRole('link', { name: 'Website Care', exact: true });
+  await link.scrollIntoViewIfNeeded();
+  await expect(link).toBeInViewport({ ratio: 1 });
+  await link.click();
+  await expect(page).toHaveURL(/\/website-care\/?$/);
+});
+
 test('website care terms page loads and links back to the plan', async ({ page }) => {
   await page.goto('/website-care-terms');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Website Care Plan Terms of Service');
