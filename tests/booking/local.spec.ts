@@ -110,6 +110,46 @@ test('changing package to service clears stale plan', async ({ page }) => {
   await expect(page.locator('[data-plan-field]')).toHaveValue('');
 });
 
+test('website care buttons open the contact form with the plan preselected', async ({ page }) => {
+  await page.goto('/website-care');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  const starts = page.getByRole('main').getByRole('link', { name: 'Get started', exact: true });
+  expect(await starts.count()).toBeGreaterThan(1);
+  for (const href of await starts.evaluateAll((links) => links.map((link) => link.getAttribute('href')))) {
+    expect(href).toBe('/contact?service=website-care');
+  }
+  await expect(page.getByRole('main').getByRole('link', { name: 'Website Care Terms of Service' })).toHaveAttribute(
+    'href',
+    '/website-care-terms'
+  );
+  await starts.first().click();
+  await expect(page).toHaveURL(/\/contact\/?\?service=website-care/);
+  await expect(page.getByLabel('Service needed')).toHaveValue('Website Care Plan');
+});
+
+test('the Services menu reaches its last link in a short desktop window', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The mobile menu is a different layout that already scrolls.');
+  await page.setViewportSize({ width: 900, height: 390 });
+  await page.goto('/about');
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  await nav.getByRole('button', { name: 'Services' }).hover();
+  const link = nav.getByRole('link', { name: 'Website Care', exact: true });
+  await link.scrollIntoViewIfNeeded();
+  await expect(link).toBeInViewport({ ratio: 1 });
+  await link.click();
+  await expect(page).toHaveURL(/\/website-care\/?$/);
+});
+
+test('website care terms page loads and links back to the plan', async ({ page }) => {
+  await page.goto('/website-care-terms');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Website Care Plan Terms of Service');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(13);
+  await expect(page.getByRole('main').getByRole('link', { name: 'Website Care Plan', exact: true })).toHaveAttribute(
+    'href',
+    '/website-care'
+  );
+});
+
 test('web design quote buttons open the contact form with the service preselected', async ({ page }) => {
   await page.goto('/web-design');
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);

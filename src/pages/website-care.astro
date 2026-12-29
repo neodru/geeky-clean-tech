@@ -1,0 +1,204 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+// Managed Website Care Plan: the web version of the printed 2027 flyer. One goal:
+// a plan enquiry, sent through the contact form with this service preselected
+// (src/data/contactServices.ts). The plan is only for websites GCT builds, so the
+// page sends visitors without one to /web-design first.
+
+const metadata = {
+  title: 'Website Care Plan in San Diego',
+  description:
+    'Hosting, security, backups, monthly maintenance and real tech support for the website we build you. $150 per website, per month, from a San Diego team.',
+  openGraph: { type: 'website' },
+};
+
+const phone = '619-289-9205';
+const phoneHref = 'tel:+16192899205';
+
+const startHref = '/contact?service=website-care';
+const termsHref = '/website-care-terms';
+const cta = { variant: 'primary' as const, text: 'Get started', href: startHref };
+const callAction = { text: `Call ${phone}`, href: phoneHref, icon: 'tabler:phone' };
+
+// Wording from the flyer.
+const included = [
+  {
+    title: 'Fast, secure hosting',
+    description: 'Served from a worldwide network, with your domain and security certificate handled.',
+    icon: 'tabler:world',
+  },
+  {
+    title: 'Backups at every change',
+    description: 'Every version of your site is saved, so a mistake can be undone in minutes.',
+    icon: 'tabler:history',
+  },
+  {
+    title: 'Security built in',
+    description: 'No admin login, database or plugins to attack. Known weaknesses are patched.',
+    icon: 'tabler:shield-lock',
+  },
+  {
+    title: 'Monthly maintenance',
+    description: 'Software updates, link and contact-form tests, a privacy-policy check and an accessibility scan.',
+    icon: 'tabler:tool',
+  },
+  {
+    title: 'A one-page report',
+    description: 'Each month you see uptime, speed, backups, updates and how many people visited.',
+    icon: 'tabler:report-analytics',
+  },
+  {
+    title: 'Help beyond the website',
+    description: 'Website edits, email and account problems, Google or Microsoft admin, or advice.',
+    icon: 'tabler:headset',
+  },
+];
+
+const planPoints = [
+  'Includes 30 minutes of Tech and Digital Support per site, every month.',
+  'More than one website? Your support time is pooled, so you can use it wherever you need it.',
+  'Additional support is $155 an hour in 15-minute increments, approved before work begins.',
+  'Save 10% when you pay annually ($1,620 per website per year).',
+];
+
+// Steps and FAQ answers are drawn from the
+// plan's Terms of Service and the prices on /web-design.
+const steps = [
+  {
+    title: 'We build your website, or move the one you have',
+    description:
+      'Website Care is for websites we build. New sites start at $1,500, and an existing site of up to 5 pages can be moved to our platform for $1,500. <a class="text-primary underline" href="/web-design">See web design pricing</a>.',
+    icon: 'tabler:number-1',
+  },
+  {
+    title: 'We launch it',
+    description: 'We connect your domain, test everything and set up your security certificate.',
+    icon: 'tabler:number-2',
+  },
+  {
+    title: 'Website Care begins',
+    description:
+      'From launch day your site is hosted, backed up, secured and maintained, and your monthly support time is ready to use.',
+    icon: 'tabler:number-3',
+  },
+];
+
+const faqs = [
+  {
+    title: 'Can you take over the website I already have?',
+    description:
+      'Website Care is only for websites we build, because the security and backup promises depend on how the site is built. If you already have a site, we rebuild or move it to our platform first. That work is quoted separately on our <a class="text-primary underline" href="/web-design">web design page</a>.',
+  },
+  {
+    title: 'What can I use the 30 minutes for?',
+    description:
+      'Copy and image updates, minor layout changes, domain and email-record changes, Google Workspace or Microsoft 365 administration, email and online account help, analytics and Google Business Profile upkeep, small automations and advice. Time is tracked in 15-minute increments.',
+  },
+  {
+    title: 'Does unused support time carry over?',
+    description:
+      'No. Each website includes 30 minutes a month, pooled across your websites. Unused time does not carry over to the next month.',
+  },
+  {
+    title: 'What happens if I need more help than that?',
+    description:
+      'Work beyond your included time is $155 an hour, billed in 15-minute increments. We give you an estimate and wait for your approval before we start.',
+  },
+  {
+    title: 'What is not included?',
+    description:
+      'New pages, redesigns, new features, migrations from another platform, application development, on-site visits, device repair, advertising campaign management and third-party fees or licenses. These are quoted separately.',
+  },
+  {
+    title: 'Is email included?',
+    description:
+      'Email hosting is not included. We set up your domain for a business email service of your choice once at no charge when you ask within 90 days of your start date, and you pay your email provider directly.',
+  },
+  {
+    title: 'How do I cancel?',
+    description:
+      "Either of us may cancel with 30 days' written notice. We deliver your website's code and DNS records within 14 days. After that, hosting, maintenance and security of the website are your responsibility.",
+  },
+  {
+    title: 'How is this different from Monthly Technology Concierge?',
+    description:
+      'Website Care looks after one website and includes a small amount of remote support. <a class="text-primary underline" href="/monthly-technology-concierge">Monthly Technology Concierge</a> reserves hours of on-site and remote help for your devices, accounts and projects. Many clients have both.',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    id="website-care-hero"
+    tagline="Managed Website Care Plan · 2027"
+    title="Your website, looked after."
+    subtitle="Hosting, security, backups, monthly maintenance and real tech support from a San Diego technology team. One flat fee per website."
+    actions={[cta, callAction]}
+  >
+    <Fragment slot="content">
+      <p class="mt-6 text-muted text-lg font-medium">$150 per website, per month.</p>
+    </Fragment>
+  </Hero>
+
+  <Features2
+    id="included"
+    tagline="What is included"
+    title="Everything your website needs, every month"
+    columns={3}
+    classes={{
+      container: 'relative z-10',
+      panel: 'glass-card glass-card-hover p-6 text-left',
+      icon: 'text-primary w-10 h-10 mb-4',
+    }}
+    items={included}
+  />
+
+  <WidgetWrapper id="plan" containerClass="max-w-5xl mx-auto">
+    <div class="glass-card p-6 md:p-10 grid gap-8 md:grid-cols-5 md:items-center">
+      <div class="md:col-span-2 text-center">
+        <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase">The plan</p>
+        <h2 class="mt-2 font-heading font-bold text-white">
+          <span class="block text-6xl">$150</span>
+          <span class="block mt-2 text-lg font-normal text-muted">per website, per month</span>
+        </h2>
+        <a href={startHref} class="btn btn-primary w-full mt-6">Get started</a>
+      </div>
+      <div class="md:col-span-3">
+        <ul class="space-y-3 text-gray-200">
+          {
+            planPoints.map((point) => (
+              <li class="flex items-start gap-2">
+                <Icon name="tabler:check" class="w-5 h-5 mt-0.5 shrink-0 text-primary" />
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 text-sm text-muted">
+          New pages, redesigns and email hosting are not included. Read the{' '}
+          <a href={termsHref} class="text-primary underline">Website Care Terms of Service</a>.
+        </p>
+      </div>
+    </div>
+  </WidgetWrapper>
+
+  <Steps id="how-to-start" title="How to get on the plan" items={steps} />
+
+  <FAQs id="faq" title="Website Care questions" items={faqs} columns={1} classes={{ container: 'max-w-4xl mx-auto' }} />
+
+  <CallToAction
+    id="get-started"
+    title="Most website plans stop at the website."
+    subtitle="Yours comes with a technology consultant who already knows your site, your email and your accounts. One flat fee and one number to call."
+    actions={[cta, callAction]}
+  />
+</Layout>
